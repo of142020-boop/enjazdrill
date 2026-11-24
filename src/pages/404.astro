@@ -2,19 +2,64 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="404 - الصفحة غير موجودة | إنجاز دريل" noindex={true}>
-  <section style="min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--dark); padding-top:80px;">
-    <div class="container" style="text-align:center;">
-      <div style="font-size:80px; margin-bottom:24px;">🔩</div>
-      <h1 style="font-size:clamp(60px,10vw,120px); font-weight:900; color:var(--primary); line-height:1; margin-bottom:16px;">404 <bdi class="heading-phone">| 01029834485</bdi></h1>
-      <h2 style="font-size:24px; font-weight:700; color:var(--white); margin-bottom:16px;">الصفحة غير موجودة</h2>
-      <p style="color:var(--text-muted); font-size:16px; margin-bottom:36px; max-width:500px; margin-left:auto; margin-right:auto; line-height:1.8;">
-        يبدو أن الصفحة التي تبحث عنها غير موجودة أو تم نقلها. عُد إلى الصفحة الرئيسية أو تواصل معنا مباشرة.
+<Layout
+  title="404 - الصفحة غير موجودة | إنجاز دريل"
+  description="الصفحة التي تبحث عنها غير موجودة أو تم نقلها. تصفح خدمات إنجاز دريل أو تواصل معنا مباشرة."
+  noindex={true}
+>
+  <section class="not-found-section">
+    <div class="home-wrap not-found-box">
+      <span class="kicker">خطأ 404</span>
+      <h1>الصفحة غير موجودة</h1>
+      <p>
+        يبدو أن الرابط الذي تحاول الوصول إليه غير موجود أو تم تعديله. يمكنك العودة إلى الصفحة الرئيسية أو استعراض خدمات قص وتخريم الخرسانة أو التواصل معنا مباشرة.
       </p>
-      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
-        <a href="/" class="btn btn-primary">← العودة للرئيسية</a>
-        <a href="tel:+201029834485" class="btn btn-accent">📞 اتصل بنا</a>
+      <div class="not-found-actions">
+        <a href="/" class="btn-primary">العودة للرئيسية ←</a>
+        <a href="/الخدمات/" class="outline-btn">استعراض الخدمات</a>
+        <a href="tel:+201029834485" class="outline-btn">اتصل بنا: <bdi>01029834485</bdi></a>
       </div>
     </div>
   </section>
 </Layout>
+
+<style>
+  .not-found-section {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-white);
+    padding: 72px 0;
+  }
+  .not-found-box {
+    max-width: 680px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 48px 32px;
+  }
+  .not-found-box h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 12px 0 18px;
+    line-height: 1.4;
+  }
+  .not-found-box p {
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 32px;
+  }
+  .not-found-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 600px) {
+    .not-found-box { padding: 36px 20px; }
+  }
+</style>

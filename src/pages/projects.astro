@@ -2,96 +2,120 @@
 import SiteImage from '../components/SiteImage.astro';
 import Layout from '../layouts/Layout.astro';
 
-const projectImages1 = [
-  { src: '/images/منشار-قص-الخرسانة.webp', alt: 'قص خرسانة' },
-  { src: '/images/قص-وتخريم-الخرسانة-المسلحة.webp', alt: 'تخريم خرسانة' },
-  { src: '/images/فتحات-كور-تخريم.webp', alt: 'فتحات كور' },
-  { src: '/images/تخريم-خرسانة-اكتوبر-وزايد.webp', alt: 'فتحات كور في أكتوبر' },
-  { src: '/images/فتحات-تهوية-وتكييف.webp', alt: 'أعمال التخريم' },
+const coreImages = [
+  { src: '/images/تخريم-خرسانة-كور.webp', alt: 'تخريم فتحة دائرية في جدار خرساني بماكينة الكور' },
+  { src: '/images/فتحات-كور-للجدران.webp', alt: 'تخريم فتحات كور في الجدران الخرسانية' },
+  { src: '/images/تخريم-خرسانة-اكتوبر-وزايد.webp', alt: 'تنفيذ فتحات كور في 6 أكتوبر والشيخ زايد' },
+  { src: '/images/تخريم-خرسانة-على-ارتفاعات.webp', alt: 'أعمال تخريم خرسانة بالكور على ارتفاعات' },
+  { src: '/images/كور.webp', alt: 'أسطوانات وماكينة تخريم الخرسانة بالكور' },
 ];
-const projectImages2 = [
-  { src: '/images/منشار.webp', alt: 'منشار قص الخرسانة' },
-  { src: '/images/منشار-قص-الخرسانة.webp', alt: 'قص خرسانة' },
-  { src: '/images/منشار-قص-الجدران.webp', alt: 'تخريم خارجي' },
-  { src: '/images/مخلفات-قص-وتخريم.webp', alt: 'أعمال خارجية' },
+
+const sawImages = [
+  { src: '/images/منشار-قص-الجدران.webp', alt: 'منشار ماسي لقص الجدران الخرسانية' },
+  { src: '/images/منشار-قص-الخرسانة.webp', alt: 'قص الخرسانة المسلحة لفتح الأبواب والفتحات' },
+  { src: '/images/منشار.webp', alt: 'منشار قص الخرسانة بالشفرة الماسية' },
+  { src: '/images/قص-وتخريم-الخرسانة-المسلحة.webp', alt: 'أعمال قص وتخريم الخرسانة المسلحة' },
 ];
-const projectImages3 = [
-  { src: '/images/فتحات-كور-للسباكة.webp', alt: 'تشطيبات' },
-  { src: '/images/قص-وتخريم-الخرسانة-بالكور.webp', alt: 'تشطيبات خرسانة' },
-  { src: '/images/تخريم-خرسانة-للسقف.webp', alt: 'أعمال التأسيس' },
-  { src: '/images/ماكينة-كور-دريل-الماني.webp', alt: 'معدات التخريم' },
+
+const finishingImages = [
+  { src: '/images/فتحات-كور-للسباكة.webp', alt: 'فتحات كور لتمديدات السباكة والصرف الصحي' },
+  { src: '/images/فتحات-تهوية-وتكييف.webp', alt: 'تأسيس فتحات التهوية والتكييف وشفاط المطبخ' },
+  { src: '/images/تخريم-خرسانة-للسقف.webp', alt: 'تخريم الأسقف الخرسانية لتمرير التمديدات' },
+  { src: '/images/عمل-فتحات-كور-للأرضيات.webp', alt: 'عمل فتحات كور في الأرضيات الخرسانية' },
+  { src: '/images/فتحات-كور-تخريم.webp', alt: 'تجهيز فتحات كور دقيقة للخدمات' },
+  { src: '/images/قص-وتخريم-الخرسانة-بالكور.webp', alt: 'تخريم خرسانة بالكور في مرحلة التأسيس' },
+  { src: '/images/ماكينة-كور-دريل-الماني.webp', alt: 'ماكينة الكور دريل المستخدمة في التخريم' },
+  { src: '/images/مخلفات-قص-وتخريم.webp', alt: 'عينات ومخلفات ناتجة عن أعمال القص والتخريم' },
 ];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://enjazdrill.com/' },
+    { '@type': 'ListItem', position: 2, name: 'معرض الأعمال', item: 'https://enjazdrill.com/projects/' },
+  ],
+};
 ---
-<Layout title="معرض الأعمال | إنجاز دريل لقص وتخريم الخرسانة" description="صور لأعمال قص الخرسانة وفتحات الكور ومعدات إنجاز دريل. تعرف على تطبيقات التخريم والقص، وأرسل صور موقعك ومقاساته لمراجعة نطاق التنفيذ." canonical="https://enjazdrill.com/projects/" navbarStyle="solid">
+<Layout
+  title="معرض الأعمال | إنجاز دريل لقص وتخريم الخرسانة"
+  description="صور لأعمال قص الخرسانة بالمنشار وفتحات الكور ومعدات إنجاز دريل. تعرف على تطبيقات التخريم والقص وأرسل مقاسات موقعك لمراجعة التنفيذ."
+  canonical="https://enjazdrill.com/projects/"
+  ogImage="/images/منشار-قص-الجدران.webp"
+  ogImageAlt="معرض أعمال ومعدات إنجاز دريل لقص وتخريم الخرسانة"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <section class="page-hero">
-    <h1>معرض أعمال إنجاز دريل<br/>لقص وتخريم الخرسانة <bdi class="heading-phone">| 01029834485</bdi></h1>
+    <nav class="page-breadcrumb" aria-label="مسار الصفحة"><a href="/">الرئيسية</a> / <span>معرض الأعمال</span></nav>
+    <h1>معرض أعمال إنجاز دريل <br/>لقص وتخريم الخرسانة <bdi class="heading-phone">| 01029834485</bdi></h1>
+    <p class="page-hero-sub">نماذج مصوّرة من أعمال التخريم بالكور وقص الخرسانة بالمنشار الماسي وتجهيزات فتحات التمديدات.</p>
   </section>
 
   <section class="page-content">
-    
-    <!-- Gallery 1: Core Drilling Projects -->
     <div class="gallery-section">
-      <h2 class="section-title">أعمال تخريم الكور</h2>
+      <h2 class="section-heading-bar">أعمال تخريم الكور</h2>
       <div class="gallery-grid">
-        {projectImages1.map(img => (
+        {coreImages.map(img => (
           <figure class="gallery-item">
-            <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" />
-            <figcaption style="padding:12px;background:white;">{img.alt}</figcaption>
+            <div class="gallery-media">
+              <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" />
+            </div>
+            <figcaption>{img.alt}</figcaption>
           </figure>
         ))}
       </div>
     </div>
 
-    <!-- Gallery 2: Architectural Modifications -->
     <div class="gallery-section">
-      <div class="section-label">خدمات التعديلات المعمارية</div>
+      <h2 class="section-heading-bar">قص الخرسانة والتعديلات المعمارية</h2>
       <div class="gallery-grid">
-        {projectImages2.map(img => (
+        {sawImages.map(img => (
           <figure class="gallery-item">
-            <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" />
-            <figcaption style="padding:12px;background:white;">{img.alt}</figcaption>
+            <div class="gallery-media">
+              <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" />
+            </div>
+            <figcaption>{img.alt}</figcaption>
           </figure>
         ))}
       </div>
     </div>
 
-    <!-- Gallery 3: Finishing Works -->
     <div class="gallery-section">
-      <div class="section-label">تجهيزات التشطيبات والتأسيس</div>
+      <h2 class="section-heading-bar">تجهيزات التأسيس والسباكة والتهوية والمعدات</h2>
       <div class="gallery-grid">
-        {projectImages3.map(img => (
+        {finishingImages.map(img => (
           <figure class="gallery-item">
-            <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" />
-            <figcaption style="padding:12px;background:white;">{img.alt}</figcaption>
+            <div class="gallery-media">
+              <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" />
+            </div>
+            <figcaption>{img.alt}</figcaption>
           </figure>
         ))}
       </div>
     </div>
 
-    <!-- CTA -->
-    <div style="text-align:center;margin-top:60px;padding:40px;background:var(--bg-hero);border-radius:12px;">
-      <h2 style="color:white;font-size:26px;margin-bottom:20px;">هل تريد تنفيذ مشروعك؟</h2>
-      <a href="tel:+201029834485" class="btn-primary">اتصل بنا الآن: 01029834485</a>
+    <div class="cta-banner">
+      <h2>هل تريد تنفيذ مشروعك؟</h2>
+      <p>أرسل صور موقعك ومقاسات الفتحات أو خطوط القص لنراجع نطاق العمل والتجهيزات المطلوبة.</p>
+      <div class="cta-banner-actions">
+        <a href="tel:+201029834485" class="btn-primary">اتصل بنا الآن: <bdi>01029834485</bdi></a>
+        <a href="/اتصل-بنا/" class="cta-secondary">أرسل تفاصيل المشروع</a>
+      </div>
     </div>
-
   </section>
 </Layout>
 
 <style>
-.page-hero {
-  background-color: var(--bg-hero);
-  padding: 180px 20px 80px;
-  text-align: center;
-  color: white;
+.page-content {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 20px;
 }
-.page-hero h1 { font-size: clamp(24px, 3.5vw, 46px); font-weight: 800; line-height: 1.3; }
-.page-content { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
-.gallery-section { margin-bottom: 60px; }
-.section-title { font-size: 28px; font-weight: 800; margin-bottom: 30px; text-align: center; }
-.section-label {
-  font-size: 18px;
-  font-weight: 700;
+.gallery-section { margin-bottom: 56px; }
+.section-heading-bar {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 800;
   color: var(--text-dark);
   border-right: 4px solid var(--primary-pink);
   padding-right: 16px;
@@ -99,19 +123,75 @@ const projectImages3 = [
 }
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
 }
 .gallery-item {
+  display: flex;
+  flex-direction: column;
   border-radius: 8px;
   overflow: hidden;
-  aspect-ratio: 1;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
 }
-.gallery-item img {
+.gallery-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+.gallery-media :global(img) {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s;
+  transition: transform 0.3s ease;
 }
-.gallery-item img:hover { transform: scale(1.05); }
+.gallery-item:hover .gallery-media :global(img) {
+  transform: scale(1.04);
+}
+.gallery-item figcaption {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+.cta-banner {
+  text-align: center;
+  margin-top: 24px;
+  padding: 44px 28px;
+  background: var(--bg-hero);
+  color: #ffffff;
+  border-radius: 10px;
+}
+.cta-banner h2 {
+  font-size: clamp(22px, 3vw, 28px);
+  margin-bottom: 12px;
+}
+.cta-banner p {
+  color: #cdd8cf;
+  max-width: 600px;
+  margin: 0 auto 24px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.cta-banner-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
 </style>

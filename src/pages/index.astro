@@ -7,6 +7,13 @@ const services = [
   {image:'تخريم-خرسانة-كور.webp', title:'تخريم وفتحات الكور', tag:'CORE DRILLING', desc:'فتحات دائرية لتمديدات السباكة والتكييف والكهرباء، مع مراجعة القطر والسماكة ومكان الفتحة.', link:'/فتحات-كور-أكتوبر-وزايد/'},
   {image:'فتحات-تهوية-وتكييف.webp', title:'تأسيس وتركيب الشفاطات', tag:'VENTILATION', desc:'تجهيز فتحة الشفاط ومسار التهوية وتركيب الجهاز حسب الموديل ومتطلبات موقعك.', link:'/تركيب-شفاط-المطبخ/'}
 ];
+const specialtyGuides = [
+  { href: '/فتحة-مدخنة-سخان-الغاز/', tag: 'تجهيزات الغاز', title: 'فتحة مدخنة سخان الغاز والهواية', desc: 'تخريم فتحة مدخنة السخان 10 لتر وهواية الغاز الطبيعي بالكور دون تكسير.' },
+  { href: '/تركيب-شفاط-الحمام/', tag: 'تهوية الحمام', title: 'تركيب شفاط الحمام وفتحة الكور', desc: 'تأسيس فتحة 4 بوصة ودكت السقف أو الحائط وتركيب شفاط الحمام بدقة.' },
+  { href: '/تزريع-اشاير-الخرسانة/', tag: 'تدعيم إنشائي', title: 'تزريع أشاير الحديد في الخرسانة', desc: 'تخريم وتزريع أشاير حديد السقف والأعمدة بالمواد الإيبوكسية المعتمدة.' },
+  { href: '/دليل-تركيب-شفاط-المطبخ/', tag: 'دليل عملي', title: 'طريقة تركيب شفاط المطبخ والمقاسات', desc: 'ارتفاع الشفاط عن البوتاجاز، مقاس فتحة الكور، والتركيب على الشباك والسقف.' },
+  { href: '/تخريم-الخرسانة-في-الكمر-والاسقف/', tag: 'سلامة هندسية', title: 'دليل فتح كور في الكمر والأسقف', desc: 'ضوابط فتح كور في الكمر والأسقف الخرسانية وأقطار 4 و6 بوصة.' },
+];
 const faq = [
   {q:'ما الفرق بين قص الخرسانة بالمنشار وتخريم الكور؟', a:'المنشار يستخدم لخطوط القص والفتحات المستطيلة بحسب خطة المشروع، بينما الكور يعمل فتحات دائرية للتمديدات. نراجع الشكل والمقاس وطبيعة العنصر قبل تحديد الخدمة المناسبة.'},
   {q:'هل تقدمون تأسيس فتحة الشفاط وتركيب الجهاز معًا؟', a:'يمكن طلب مراجعة التأسيس والتركيب ضمن نطاق واحد، مع تحديد موديل الجهاز ومسار الدكت والخامات المطلوبة. نؤكد إمكانية تنفيذ المطلوب وما يشمله العرض بعد الاطلاع على التفاصيل.'},
@@ -37,7 +44,7 @@ const faq = [
         <div class="hero-notes"><span>✓ مقاسات محددة</span><span>✓ تجهيز للموقع</span><span>✓ نطاق عمل واضح</span></div>
       </div>
       <div class="hero-visual">
-        <SiteImage src="/images/منشار-قص-الجدران.webp" alt="معدات قص الجدران الخرسانية بالمنشار في موقع العمل" width="1200" height="690" fetchpriority="high" loading="eager"/>
+        <SiteImage src="/images/منشار-قص-الجدران.webp" alt="معدات قص الجدران الخرسانية بالمنشار في موقع العمل" width="1200" height="690" sizes="(max-width: 700px) calc(100vw - 48px), 560px" fetchpriority="high" loading="eager"/>
         <div class="image-label"><span class="crosshair" aria-hidden="true">⊕</span><div><strong>المعدة المناسبة. للنتيجة المطلوبة.</strong><small>قص بالمنشار الماسي · تخريم كور</small></div></div>
         <span class="visual-index" aria-hidden="true">ENJAZ / PRECISION AT WORK</span>
       </div>
@@ -46,10 +53,26 @@ const faq = [
   <div class="expertise-strip"><div class="home-wrap"><span>حلول للمنازل والمشروعات</span><strong>قص الجدران والأسقف</strong><span aria-hidden="true">✳</span><strong>فتحات التمديدات</strong><span aria-hidden="true">✳</span><strong>تأسيس التهوية والشفاطات</strong></div></div>
   <section class="home-section home-wrap" id="services">
     <div class="section-heading"><div><span class="kicker">01 / خدماتنا</span><h2>خدمات قص الخرسانة والكور والشفاطات</h2></div><a class="text-link" href="/الخدمات/">استكشف كل الخدمات ←</a></div>
-    <div class="home-services">{services.map((s,i)=><article class="home-service"><a href={s.link} class="service-photo"><SiteImage src={`/images/${s.image}`} alt={s.title} width="600" height="420" loading="lazy"/><span class="service-number">0{i+1}</span></a><div class="home-service-content"><span class="english-tag">{s.tag}</span><h3><a href={s.link}>{s.title}</a></h3><p>{s.desc}</p><a class="text-link" href={s.link}>تفاصيل الخدمة <span aria-hidden="true">↖</span></a></div></article>)}</div>
+    <div class="home-services">{services.map((s,i)=><article class="home-service"><a href={s.link} class="service-photo"><SiteImage src={`/images/${s.image}`} alt={s.title} width="600" height="420" sizes="(max-width: 700px) calc(100vw - 36px), 380px" loading="lazy"/><span class="service-number">0{i+1}</span></a><div class="home-service-content"><span class="english-tag">{s.tag}</span><h3><a href={s.link}>{s.title}</a></h3><p>{s.desc}</p><a class="text-link" href={s.link}>تفاصيل الخدمة <span aria-hidden="true">↖</span></a></div></article>)}</div>
+    <div class="specialty-block">
+      <div class="specialty-head">
+        <h3>خدمات متخصصة وأدلة فنية</h3>
+        <a class="text-link" href="/اسعار-قص-وتخريم-الخرسانة/">دليل الأسعار وعوامل التكلفة ←</a>
+      </div>
+      <div class="specialty-grid">
+        {specialtyGuides.map((item) => (
+          <a class="specialty-card" href={item.href}>
+            <span class="specialty-tag">{item.tag}</span>
+            <strong>{item.title}</strong>
+            <p>{item.desc}</p>
+            <span class="specialty-go">اعرف التفاصيل ←</span>
+          </a>
+        ))}
+      </div>
+    </div>
   </section>
-  <section class="approach-section"><div class="home-wrap approach-grid"><div class="approach-photo"><SiteImage src="/images/ماكينة-كور-دريل-الماني.webp" alt="ماكينة تخريم كور لتنفيذ فتحات الخرسانة" width="700" height="700" loading="lazy"/><span>تفاصيل صغيرة. فرق كبير.</span></div><div><span class="kicker">02 / طريقة شغلنا</span><h2>الشغل المحسوب <br/>يبدأ قبل تشغيل المعدة.</h2><p class="section-intro">نراجع المطلوب وظروف المكان، لتكون المقاسات والتجهيزات والتكلفة واضحة قبل بداية العمل.</p><div class="approach-item"><b>01</b><div><h3>نسمع تفاصيل مشروعك</h3><p>صور الموقع، نوع الخدمة، المقاسات والمنطقة.</p></div></div><div class="approach-item"><b>02</b><div><h3>نراجع ونحدد نطاق التنفيذ</h3><p>اختيار المعدة، مراجعة الموافقات المطلوبة والاتفاق على السعر والموعد.</p></div></div><div class="approach-item"><b>03</b><div><h3>نجهز الموقع وننفذ</h3><p>حماية محيط العمل وتنفيذ المطلوب ومراجعة المقاسات المتفق عليها.</p></div></div></div></div></section>
-  <section class="home-section home-wrap"><div class="section-heading"><div><span class="kicker">03 / من موقع العمل</span><h2>تفاصيل التنفيذ تتكلم.</h2></div><a class="text-link" href="/projects/">شاهد معرض الأعمال ←</a></div><div class="work-grid">{[{img:'تخريم-خرسانة-للسقف.webp',title:'تخريم الأسقف الخرسانية',type:'فتحات التمديدات'},{img:'عمل-فتحات-كور-للأرضيات.webp',title:'فتحات كور للأرضيات',type:'أعمال الكور'},{img:'منشار-قص-الخرسانة.webp',title:'أعمال قص الخرسانة',type:'المنشار الماسي'}].map(p=><a class="work-card" href="/projects/"><SiteImage src={`/images/${p.img}`} alt={p.title} width="600" height="520" loading="lazy"/><div><small>{p.type}</small><h3>{p.title} <span aria-hidden="true">↖</span></h3></div></a>)}</div></section>
+  <section class="approach-section"><div class="home-wrap approach-grid"><div class="approach-photo"><SiteImage src="/images/ماكينة-كور-دريل-الماني.webp" alt="ماكينة تخريم كور لتنفيذ فتحات الخرسانة" width="700" height="700" sizes="(max-width: 700px) calc(100vw - 36px), 560px" loading="lazy"/><span>تفاصيل صغيرة. فرق كبير.</span></div><div><span class="kicker">02 / طريقة شغلنا</span><h2>الشغل المحسوب <br/>يبدأ قبل تشغيل المعدة.</h2><p class="section-intro">نراجع المطلوب وظروف المكان، لتكون المقاسات والتجهيزات والتكلفة واضحة قبل بداية العمل.</p><div class="approach-item"><b>01</b><div><h3>نسمع تفاصيل مشروعك</h3><p>صور الموقع، نوع الخدمة، المقاسات والمنطقة.</p></div></div><div class="approach-item"><b>02</b><div><h3>نراجع ونحدد نطاق التنفيذ</h3><p>اختيار المعدة، مراجعة الموافقات المطلوبة والاتفاق على السعر والموعد.</p></div></div><div class="approach-item"><b>03</b><div><h3>نجهز الموقع وننفذ</h3><p>حماية محيط العمل وتنفيذ المطلوب ومراجعة المقاسات المتفق عليها.</p></div></div></div></div></section>
+  <section class="home-section home-wrap"><div class="section-heading"><div><span class="kicker">03 / من موقع العمل</span><h2>تفاصيل التنفيذ تتكلم.</h2></div><a class="text-link" href="/projects/">شاهد معرض الأعمال ←</a></div><div class="work-grid">{[{img:'تخريم-خرسانة-للسقف.webp',title:'تخريم الأسقف الخرسانية',type:'فتحات التمديدات'},{img:'عمل-فتحات-كور-للأرضيات.webp',title:'فتحات كور للأرضيات',type:'أعمال الكور'},{img:'منشار-قص-الخرسانة.webp',title:'أعمال قص الخرسانة',type:'المنشار الماسي'}].map(p=><a class="work-card" href="/projects/"><SiteImage src={`/images/${p.img}`} alt={p.title} width="600" height="520" sizes="(max-width: 700px) calc(100vw - 36px), 380px" loading="lazy"/><div><small>{p.type}</small><h3>{p.title} <span aria-hidden="true">↖</span></h3></div></a>)}</div></section>
   <HomeGuide />
   <section class="home-wrap home-section"><span class="kicker">تغطية جميع محافظات مصر</span><h2>من فتحة كور واحدة إلى أعمال المشروعات</h2><p class="section-intro">ننتقل لتنفيذ أعمال الكور وقص الخرسانة في أنحاء مصر. اختر محافظتك وأرسل المقاسات والموقع لتأكيد تكلفة الانتقال والتجهيزات والموعد.</p><a class="btn-primary" href="/المحافظات/">اختر محافظتك واطلب الخدمة ←</a></section>
   <section class="coverage-section">
@@ -60,11 +83,11 @@ const faq = [
         <p>نستقبل طلبات مدينة 6 أكتوبر والشيخ زايد وحدائق أكتوبر والقرية الذكية والقاهرة والجيزة. أرسل اسم الحي أو الكمبوند والطابق لتأكيد التغطية ومتطلبات الدخول وموعد التنفيذ.</p>
         <a class="text-link" href="/مناطق-الخدمة/">تفاصيل مناطق الخدمة وتجهيز الزيارة ←</a>
       </div>
-      <div class="area-tags">{['6 أكتوبر','الشيخ زايد','حدائق أكتوبر','القرية الذكية','القاهرة','الجيزة'].map(a=><span>{a}</span>)}</div>
+      <div class="area-tags">{['6 أكتوبر','الشيخ زايد','حدائق أكتوبر','القرية الذكية','التجمع الخامس','القاهرة الجديدة','القاهرة','الجيزة'].map(a=><span>{a}</span>)}</div>
     </div>
   </section>
   <section class="home-section home-wrap faq-grid"><div><span class="kicker">04 / أسئلة قبل البداية</span><h2>كل ما تحتاج <br/>معرفته قبل التنفيذ.</h2><p class="section-intro">عندك تفاصيل مختلفة؟ اتصل بنا ونراجعها معك.</p><a class="text-link" href="tel:+201029834485">تحدث مع فريقنا ←</a></div><div>{faq.map(f=><details class="faq-accordion"><summary>{f.q}</summary><p class="faq-content">{f.a}</p></details>)}</div></section>
-  <section class="request-section" id="request"><div class="home-wrap request-grid"><div><span class="kicker">نبدأ بمشروعك؟</span><h2>أرسل التفاصيل. <br/>ونرتب الخطوة الجاية.</h2><p>اختر الخدمة واكتب المنطقة والمقاسات. سنجهز رسالتك على واتساب لتراجعها وترسلها لفريقنا.</p><a class="request-phone" href="tel:+201029834485"><bdi>01029834485</bdi> <span aria-hidden="true">↖</span></a></div><form id="quote-form" action="https://wa.me/201029834485" method="get"><label for="quote-service">الخدمة المطلوبة</label><select id="quote-service" required><option value="">اختر الخدمة</option>{services.map(s=><option>{s.title}</option>)}<option>أعمال أخرى</option></select><label for="quote-area">منطقة العمل</label><input id="quote-area" required maxlength="150" placeholder="مثال: الشيخ زايد، الحي التاسع" autocomplete="address-level2"/><label for="quote-details">تفاصيل ومقاسات العمل</label><textarea id="quote-details" name="text" required maxlength="2000" rows="3" placeholder="عدد الفتحات، القطر أو أبعاد القص، وسماكة الخرسانة إن توفرت"></textarea><button class="btn-primary" type="submit">تجهيز الطلب على واتساب <span aria-hidden="true">↖</span></button><small>السعر النهائي بعد مراجعة التفاصيل، والمعاينة عند الحاجة.</small></form></div></section>
+  <section class="request-section" id="request"><div class="home-wrap request-grid"><div><span class="kicker">نبدأ بمشروعك؟</span><h2>أرسل التفاصيل. <br/>ونرتب الخطوة الجاية.</h2><p>اختر الخدمة واكتب المنطقة والمقاسات. سنجهز رسالتك على واتساب لتراجعها وترسلها لفريقنا.</p><a class="request-phone" href="tel:+201029834485"><bdi>01029834485</bdi> <span aria-hidden="true">↖</span></a></div><form id="quote-form" action="https://wa.me/201029834485" method="get"><label for="quote-service">الخدمة المطلوبة</label><select id="quote-service" required><option value="">اختر الخدمة</option>{services.map(s=><option>{s.title}</option>)}<option>عمل فتحة مدخنة سخان الغاز والهواية</option><option>تركيب شفاط الحمام وفتحة الكور</option><option>تزريع أشاير الحديد وتدعيم الخرسانة</option><option>أعمال أخرى</option></select><label for="quote-area">منطقة العمل</label><input id="quote-area" required maxlength="150" placeholder="مثال: الشيخ زايد، الحي التاسع" autocomplete="address-level2"/><label for="quote-details">تفاصيل ومقاسات العمل</label><textarea id="quote-details" name="text" required maxlength="2000" rows="3" placeholder="عدد الفتحات، القطر أو أبعاد القص، وسماكة الخرسانة إن توفرت"></textarea><button class="btn-primary" type="submit">تجهيز الطلب على واتساب <span aria-hidden="true">↖</span></button><small>السعر النهائي بعد مراجعة التفاصيل، والمعاينة عند الحاجة.</small></form></div></section>
 </Layout>
 <script>
   document.getElementById('quote-form')?.addEventListener('submit', (event) => {

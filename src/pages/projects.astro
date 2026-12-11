@@ -59,7 +59,7 @@ const breadcrumbSchema = {
         {coreImages.map(img => (
           <figure class="gallery-item">
             <div class="gallery-media">
-              <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" />
+              <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" sizes="(max-width: 600px) calc(100vw - 40px), 290px" />
             </div>
             <figcaption>{img.alt}</figcaption>
           </figure>
@@ -74,7 +74,7 @@ const breadcrumbSchema = {
         {sawImages.map(img => (
           <figure class="gallery-item">
             <div class="gallery-media">
-              <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" />
+              <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" sizes="(max-width: 600px) calc(100vw - 40px), 290px" />
             </div>
             <figcaption>{img.alt}</figcaption>
           </figure>
@@ -89,7 +89,7 @@ const breadcrumbSchema = {
         {finishingImages.map(img => (
           <figure class="gallery-item">
             <div class="gallery-media">
-              <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" />
+              <SiteImage src={img.src} alt={img.alt} loading="lazy" width="600" height="450" sizes="(max-width: 600px) calc(100vw - 40px), 290px" />
             </div>
             <figcaption>{img.alt}</figcaption>
           </figure>

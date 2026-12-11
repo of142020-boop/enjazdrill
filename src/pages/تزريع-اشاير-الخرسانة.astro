@@ -1,0 +1,211 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteImage from '../components/SiteImage.astro';
+
+const pageUrl = 'https://enjazdrill.com/%D8%AA%D8%B2%D8%B1%D9%8A%D8%B9-%D8%A7%D8%B4%D8%A7%D9%8A%D8%B1-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/';
+const waHref = `https://wa.me/201029834485?text=${encodeURIComponent('مرحبًا إنجاز دريل، أريد عرض سعر لخدمة تزريع أشاير الحديد في الخرسانة.')}`;
+
+const faqs: [string, string][] = [
+  ['متى نحتاج إلى تزريع أشاير الحديد في الخرسانة؟', 'يُستخدم تزريع الأشاير عند ربط عناصر خرسانية جديدة بمبنى قائم مثل: تزريع حديد السقف لتوسعة بلاطة أو سلم، إضافة كمرة أو عمود جديد، تقوية وتدعيم الأعمدة، أو تثبيت جوايط وهياكل معدنية وفق تصميم المهندس الإنشائي.'],
+  ['ما هي مادة تزريع أشاير الحديد المستخدمة؟', 'تُستخدم مواد إيبوكسية كيميائية مخصصة لتثبيت الحديد داخل الخرسانة (مثل مواد هيلتي Hilti أو سيكا أو كيمابوكسي المعتمدة في المخطط الهندسي). يتم تحديد نوع المادة وعمق التزريع حسب توصية الاستشاري وحمل العنصر.'],
+  ['كم يكون قطر وعمق فتحة تزريع الحديد؟', 'يعتمد قطر الثقب وعمق التزريع على قطر سيخ الحديد (مثل 12 أو 16 مم) ومقاومة الخرسانة ومواصفة مادة التزريع الكيميائية. يحدد المهندس الإنشائي العمق الدقيق (غالبًا مضاعفات قطر السيخ وفق النشرة الفنية للمادة) قبل التنفيذ.'],
+  ['لماذا يُعد تنظيف الثقب خطوة حاسمة في تزريع الأشاير؟', 'وجود أتربة داخل الثقب يضعف التماسك بين المادة الإيبوكسية وجدار الخرسانة؛ لذلك يُنفذ تنظيف متتابع بالفرشاة ونفخ الهواء قبل حقن المادة الإيبوكسية وإدخال السيخ بحركة دائرية.'],
+  ['كيف تتحدد أسعار تزريع الأشاير في مصر؟', 'تعتمد التكلفة على عدد الأشاير، قطر وعمق الثقب، وضع التزريع (رأسي لأسفل أم أفقي أم علوي في السقف)، وهل العرض مصنعية وتخريم فقط أم يشمل توريد مادة التزريع الإيبوكسية والحديد.'],
+];
+
+const steps = [
+  { name: 'مراجعة المخطط الإنشائي ومواصفات المادة', text: 'تأكيد قطر الأسياخ، عمق التزريع، المسافات بين الأشاير، ونوع مادة التزريع الإيبوكسية المعتمدة من المهندس.' },
+  { name: 'تحديد المواضع والتخريم الدقيق', text: 'تخريم الثقوب بالقطر والعمق المطلوبين مع تفادي أسياخ التسليح القائمة في العنصر الخرساني.' },
+  { name: 'تنظيف الثقوب من الأتربة بالكامل', text: 'تفريغ الغبار بالهواء المضغوط والفرشاة المخصصة لضمان أعلى قوة تماسك كيميائي مع الخرسانة.' },
+  { name: 'حقن مادة التزريع وتثبيت الأشاير', text: 'حقن المادة الإيبوكسية من قاع الثقب للخارج ثم إدخال سيخ الحديد النظيف بتدوير منتظم وتركه حتى زمن الشك الكامل.' },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: 'تزريع أشاير الحديد وتدعيم الخرسانة بالمواد الإيبوكسية',
+  description: 'تنفيذ أعمال تزريع أشاير حديد السقف والأعمدة والكمرات بالمواد الإيبوكسية المعتمدة والتخريم الدقيق وفق المخططات الإنشائية في مصر.',
+  url: pageUrl,
+  image: new URL('/images/قص-وتخريم-الخرسانة-المسلحة.webp', 'https://enjazdrill.com').href,
+  provider: { '@id': 'https://enjazdrill.com/#business' },
+  areaServed: [
+    { '@type': 'City', name: 'مدينة 6 أكتوبر' },
+    { '@type': 'City', name: 'الشيخ زايد' },
+    { '@type': 'AdministrativeArea', name: 'القاهرة' },
+    { '@type': 'AdministrativeArea', name: 'الجيزة' },
+    { '@type': 'Country', name: 'مصر' },
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://enjazdrill.com/' },
+    { '@type': 'ListItem', position: 2, name: 'الخدمات', item: 'https://enjazdrill.com/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/' },
+    { '@type': 'ListItem', position: 3, name: 'تزريع أشاير الخرسانة', item: pageUrl },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'خطوات تنفيذ تزريع أشاير الحديد في الخرسانة بالمادة الإيبوكسية',
+  step: steps.map((st, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: st.name,
+    text: st.text,
+  })),
+};
+---
+<Layout
+  title="تزريع اشاير الحديد وتدعيم الخرسانة | إنجاز دريل"
+  description="خدمة تزريع اشاير الحديد في الخرسانة وتزريع حديد السقف والأعمدة باستخدام مواد إيبوكسية معتمدة وتخريم الكور وفق المخطط الإنشائي."
+  canonical={pageUrl}
+  ogImage="/images/قص-وتخريم-الخرسانة-المسلحة.webp"
+  ogImageAlt="أعمال تخريم وتزريع أشاير الحديد في الخرسانة المسلحة - إنجاز دريل"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+
+  <article class="home-wrap home-section rebar-article">
+    <nav class="page-breadcrumb" aria-label="مسار الصفحة">
+      <a href="/">الرئيسية</a> / <a href="/الخدمات/">الخدمات</a> / <span>تزريع أشاير الخرسانة</span>
+    </nav>
+    <span class="kicker">حلول هندسية للتدعيم والتوسعات الإنشائية</span>
+    <h1>تزريع أشاير الحديد في الخرسانة المسلحة <bdi class="heading-phone">| 01029834485</bdi></h1>
+    <p class="section-intro">تُعد أعمال <strong>تزريع الأشاير</strong> (Rebar Doweling) خطوة أساسية لربط العناصر الخرسانية الجديدة بالمباني القائمة، مثل <strong>تزريع حديد السقف</strong> والسلالم والكمرات وتدعيم الأعمدة. ننفذ تخريم وتزريع أشاير الحديد في 6 أكتوبر والشيخ زايد والقاهرة والجيزة وجميع محافظات مصر وفق مواصفات المهندس الإنشائي والنشرة الفنية لمادة التزريع المعتمدة.</p>
+
+    <div class="top-cta">
+      <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">أرسل جدول الأشاير عبر واتساب</a>
+      <a class="outline-btn" href="tel:+201029834485">اتصال مباشر: <bdi>01029834485</bdi></a>
+    </div>
+
+    <nav class="toc-nav" aria-label="محتويات الصفحة">
+      <a href="#uses">استخدامات تزريع الأشاير</a>
+      <a href="#materials">مادة تزريع أشاير الحديد</a>
+      <a href="#steps">خطوات التنفيذ الهندسي</a>
+      <a href="#pricing">بيانات طلب التسعير</a>
+      <a href="#rebar-faq">أسئلة شائعة</a>
+    </nav>
+
+    <figure class="guide-figure">
+      <SiteImage src="/images/قص-وتخريم-الخرسانة-المسلحة.webp" alt="أعمال تخريم الخرسانة المسلحة لتزريع أشاير الحديد والتدعيم" fetchpriority="high" />
+      <figcaption>التخريم بالقطر والعمق المطابقين للمخطط الهندسي وتنظيف الثقب جيدًا أساس كفاءة تزريع الأشاير.</figcaption>
+    </figure>
+
+    <h2 id="uses">1. أبرز استخدامات تزريع أشاير الحديد</h2>
+    <ul>
+      <li><strong>تزريع حديد السقف والبلاطات:</strong> لربط توسعة بلاطة جديدة، أو إغلاق فتحة منور أو سلم قديم، أو إنشاء سلم دوبلكس جديد بالتنسيق مع <a href="/قص-خرسانة/">أعمال قص الخرسانة بالمنشار</a>.</li>
+      <li><strong>تدعيم الأعمدة والكمرات (القمصان الخرسانية):</strong> تثبيت أشاير الربط والكانات داخل العمود أو الكمرة القائمة وفق لوحات التدعيم المعتمدة.</li>
+      <li><strong>ربط الأسوار والحوائط الخرسانية:</strong> تزريع أشاير في القواعد أو الأعمدة القائمة لإنشاء حائط خرساني أو امتداد معماري جديد.</li>
+      <li><strong>تثبيت الجوايط والمسامير الكيميائية (Chemical Anchors):</strong> لتثبيت الهياكل المعدنية والسلالم الحديدية والماكينات الثقيلة في الأرضيات والكمرات.</li>
+    </ul>
+
+    <h2 id="materials">2. مادة تزريع أشاير الحديد وضوابط الاختيار</h2>
+    <p>تتنوع خيارات <strong>مادة تزريع أشاير الحديد</strong> في السوق المصري بين أنظمة الحقن الإيبوكسي (مثل <strong>مادة تزريع الحديد هيلتي</strong> وأنظمة سيكا وكيمابوكسي وغيرها). لا نختار المادة بالتخمين؛ بل يحدد الاستشاري أو المخطط الإنشائي المواصفات التالية قبل التنفيذ:</p>
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">البند الهندسي</th>
+            <th scope="col">ما يجب تحديده قبل البدء</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">قطر السيخ وقطر الثقب</th>
+            <td>قطر حديد التسليح (مثل 10، 12، 16، 20 مم) وقطر الثقب الموصى به في النشرة الفنية للمادة.</td>
+          </tr>
+          <tr>
+            <th scope="row">عمق التزريع</th>
+            <td>العمق المحسوب هندسيًا داخل الخرسانة السليمة حسب الحمل ونوع الإيبوكسي.</td>
+          </tr>
+          <tr>
+            <th scope="row">اتجاه التزريع</th>
+            <td>رأسي لأسفل (أرضيات)، أفقي (كمرات وأعمدة)، أم علوي في بطنية السقف (يتطلب مادة غير مسيلة).</td>
+          </tr>
+          <tr>
+            <th scope="row">توريد الخامات</th>
+            <td>هل يوفر المالك مادة التزريع والحديد أم يُدرج التوريد ضمن عرض السعر.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="steps">3. خطوات تنفيذ تزريع الأشاير بجودة عالية</h2>
+    <ol>
+      {steps.map((st) => (
+        <li><strong>{st.name}:</strong> {st.text}</li>
+      ))}
+    </ol>
+    <p>نلتزم بعدم تحميل الأشاير أو صب الخرسانة الجديدة قبل انتهاء زمن الجفاف والتصلد الكامل المحدد على عبوة المادة الإيبوكسية وفق درجة حرارة الموقع.</p>
+
+    <h2 id="pricing">4. البيانات المطلوبة لتسعير أعمال تزريع الأشاير</h2>
+    <p>للحصول على عرض سعر دقيق، أرسل جدولًا يوضح: عدد الأشاير، قطر الحديد، عمق التزريع المطلوب، نوع العنصر (سقف/عمود/كمرة/قاعدة)، الموقع والطابق، وهل المطلوب مصنعية تخريم وحقن فقط أم مع توريد المادة الإيبوكسية. راجع أيضًا <a href="/اسعار-قص-وتخريم-الخرسانة/">دليل عوامل تسعير القص والتخريم</a> و<a href="/تخريم-الخرسانة-في-الكمر-والاسقف/">دليل التخريم في الكمر والأسقف</a>.</p>
+
+    <section id="rebar-faq" class="guide-faq">
+      <h2>أسئلة شائعة حول تزريع أشاير الحديد</h2>
+      {faqs.map(([q, a]) => (
+        <details class="faq-accordion">
+          <summary>{q}</summary>
+          <p class="faq-content">{a}</p>
+        </details>
+      ))}
+    </section>
+
+    <div class="guide-cta-box">
+      <h3>أرسل لوحة التدعيم أو جدول الأشاير لمراجعة النطاق والتكلفة</h3>
+      <p>ننفذ أعمال تزريع الأشاير والتخريم والقص للمقاولين والمهندسين وأصحاب المشروعات في 6 أكتوبر والشيخ زايد والقاهرة والجيزة وجميع المحافظات.</p>
+      <div class="guide-cta-actions">
+        <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">اطلب عرض سعر عبر واتساب</a>
+        <a class="outline-btn" href="/قص-خرسانة/">قص الخرسانة بالمنشار ←</a>
+        <a class="outline-btn" href="/فتحات-كور-أكتوبر-وزايد/">فتحات الكور</a>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+.rebar-article { max-width: 900px; line-height: 2.1; }
+.rebar-article h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.55; margin: 16px 0 20px; }
+.rebar-article h2 { font-size: clamp(21px, 2.8vw, 26px); margin: 38px 0 16px; scroll-margin-top: 100px; }
+.rebar-article p { color: var(--text-muted); margin-bottom: 16px; }
+.rebar-article ul, .rebar-article ol { padding-inline-start: 24px; margin: 16px 0 22px; color: var(--text-muted); }
+.rebar-article ul { list-style: disc; }
+.rebar-article ol { list-style: decimal; }
+.rebar-article li { margin-bottom: 12px; }
+.rebar-article li strong { color: var(--text-dark); }
+.rebar-article p a, .rebar-article li a { text-decoration: underline; text-underline-offset: 4px; color: var(--primary-dark); font-weight: 600; }
+.top-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 24px; }
+.toc-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 28px; }
+.toc-nav a { background: #e9eddf; padding: 8px 14px; border-radius: 5px; font-size: 13px; font-weight: 600; }
+.guide-figure { margin: 24px 0 30px; border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; background: var(--bg-surface); }
+.guide-figure :global(img) { display: block; width: 100%; height: auto; max-height: 400px; object-fit: cover; }
+.guide-figure figcaption { padding: 14px 18px; font-size: 13px; color: #364740; line-height: 1.8; }
+.spec-table-wrap { overflow-x: auto; margin: 20px 0 28px; border: 1px solid var(--border-soft); border-radius: 8px; background: #ffffff; }
+.spec-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 15px; }
+.spec-table th, .spec-table td { padding: 14px 16px; border-bottom: 1px solid #e6eadc; vertical-align: top; }
+.spec-table thead th { background: var(--primary-dark); color: #ffffff; font-weight: 700; }
+.spec-table tbody th { background: #f5f6ef; color: var(--text-dark); font-weight: 700; width: 30%; }
+.spec-table tbody tr:last-child th, .spec-table tbody tr:last-child td { border-bottom: none; }
+.guide-faq { margin-top: 34px; scroll-margin-top: 100px; }
+.guide-cta-box { padding: 28px; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 10px; margin-top: 36px; }
+.guide-cta-box h3 { margin-top: 0; font-size: 21px; color: var(--text-dark); }
+.guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+@media (max-width: 600px) { .spec-table th, .spec-table td { padding: 11px; font-size: 14px; } }
+</style>

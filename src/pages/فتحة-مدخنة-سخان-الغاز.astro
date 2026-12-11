@@ -1,0 +1,220 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteImage from '../components/SiteImage.astro';
+
+const pageUrl = 'https://enjazdrill.com/%D9%81%D8%AA%D8%AD%D8%A9-%D9%85%D8%AF%D8%AE%D9%86%D8%A9-%D8%B3%D8%AE%D8%A7%D9%86-%D8%A7%D9%84%D8%BA%D8%A7%D8%B2/';
+const waHref = `https://wa.me/201029834485?text=${encodeURIComponent('مرحبًا إنجاز دريل، أريد عمل فتحة مدخنة سخان الغاز أو فتحة هواية الغاز بالكور.')}`;
+
+const faqs: [string, string][] = [
+  ['ما مقاس فتحة مدخنة سخان الغاز المطلوبة بالكور؟', 'يتحدد مقاس فتحة مدخنة السخان حسب سعة السخان (مثل سخان غاز 10 لتر) ومقاس ماسورة المدخنة وتعليمات شركة الغاز الطبيعي (غالبًا في حدود 4 إلى 5 بوصة / 10 إلى 12.5 سم). ننفذ الفتحة بالمقاس الذي يعتمده فني الغاز أو كتالوج السخان.'],
+  ['هل تحتاج شقة الغاز الطبيعي إلى فتحة تهوية (هواية) بجانب فتحة المدخنة؟', 'تحدد شركة الغاز الطبيعي المختصة اشتراطات التهوية والهواية في المطبخ أو الحمام وفق حجم الغرفة ونوع السخان. ننفذ فتحة المدخنة وفتحة الهواية بالكور بدقة دائرية نظيفة في زيارة واحدة عند تحديد مواضعهما.'],
+  ['ما هو شكل مدخنة سخان الغاز من الخارج ولماذا يهم قبل التخريم؟', 'شكل مدخنة سخان الغاز من الخارج يجب أن يراعي خروج العادم إلى فضاء مفتوح (منور أو واجهة مسموح بها) مع مسافة أمان عن النوافذ وتركيب طربوش أو كوع خارجي يمنع رجوع الهواء أو دخول الأمطار، وفق اشتراطات شركة الغاز وإدارة المبنى.'],
+  ['كيف يُحسب سعر عمل فتحة مدخنة السخان وهواية الغاز؟', 'يتوقف السعر على عدد الفتحات (فتحة مدخنة فقط أم مدخنة + هواية)، القطر المطلوب، مادة الجدار وسماكته (طوب أم خرسانة مسلحة)، الطابق، والمنطقة. أرسل صورة الحائط والمنطقة لتأكيد التكلفة قبل الزيارة.'],
+  ['هل تقومون بتوصيل الغاز أو تركيب السخان نفسه؟', 'تخصصنا هو عمل فتحة مدخنة سخان الغاز وفتحة الهواية بالكور بدقة دون تكسير، ويمكن مراجعة تثبيت مسار المدخنة ضمن النطاق عند الاتفاق؛ أما توصيل خط الغاز الطبيعي وتشغيل السخان واعتماده فيتم حصرًا عبر فني شركة الغاز أو توكيل السخان المعتمد.'],
+];
+
+const steps = [
+  { name: 'تحديد الموضع والمقاس المعتمد', text: 'مراجعة مكان السخان والعلامات المحددة من فني الغاز أو السباك ومعرفة قطر فتحة المدخنة والهواية.' },
+  { name: 'فحص جانبي الجدار والواجهة الخارجية', text: 'التأكد من خلو نقطة التخريم من مواسير المياه أو الكهرباء ومراجعة مسار خروج المدخنة من الخارج.' },
+  { name: 'حماية السيراميك والمطبخ وتنفيذ الكور', text: 'تثبيت ماكينة الكور وحماية محيط العمل وتخريم الفتحة الدائرية النظيفة دون تكسير عشوائي أو شروخ.' },
+  { name: 'مراجعة القطر ونطاق التنظيف', text: 'التأكد من مطابقة الفتحة لمقاس المدخنة أو الهواية وتسليم المكان وفق نطاق التنظيف المتفق عليه.' },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: 'عمل فتحة مدخنة سخان الغاز وفتحة هواية الغاز بالكور',
+  description: 'تخريم فتحة مدخنة سخان الغاز 10 لتر وفتحة تهوية وهواية الغاز الطبيعي بالكور في الخرسانة والطوب بدون تكسير.',
+  url: pageUrl,
+  image: new URL('/images/فتحات-كور-للجدران.webp', 'https://enjazdrill.com').href,
+  provider: { '@id': 'https://enjazdrill.com/#business' },
+  areaServed: [
+    { '@type': 'City', name: 'مدينة 6 أكتوبر' },
+    { '@type': 'City', name: 'الشيخ زايد' },
+    { '@type': 'AdministrativeArea', name: 'القاهرة' },
+    { '@type': 'AdministrativeArea', name: 'الجيزة' },
+    { '@type': 'Country', name: 'مصر' },
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://enjazdrill.com/' },
+    { '@type': 'ListItem', position: 2, name: 'فتحات الكور وتخريم الخرسانة', item: 'https://enjazdrill.com/%D9%81%D8%AA%D8%AD%D8%A7%D8%AA-%D9%83%D9%88%D8%B1-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1-%D9%88%D8%B2%D8%A7%D9%8A%D8%AF/' },
+    { '@type': 'ListItem', position: 3, name: 'فتحة مدخنة سخان الغاز', item: pageUrl },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'خطوات عمل فتحة مدخنة سخان الغاز وفتحة الهواية بالكور',
+  step: steps.map((st, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: st.name,
+    text: st.text,
+  })),
+};
+---
+<Layout
+  title="عمل فتحة مدخنة سخان الغاز بالكور | إنجاز دريل"
+  description="عمل فتحة مدخنة سخان الغاز وفتحة هواية الغاز الطبيعي بالكور بمقاسات شركة الغاز، وشرح شكل مدخنة سخان الغاز من الخارج وترتيب التركيب."
+  canonical={pageUrl}
+  ogImage="/images/فتحات-كور-للجدران.webp"
+  ogImageAlt="عمل فتحة مدخنة سخان الغاز وفتحة تهوية الغاز الطبيعي بالكور في الجدار"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+
+  <article class="home-wrap home-section gas-article">
+    <nav class="page-breadcrumb" aria-label="مسار الصفحة">
+      <a href="/">الرئيسية</a> / <a href="/فتحات-كور-أكتوبر-وزايد/">فتحات الكور</a> / <span>فتحة مدخنة سخان الغاز</span>
+    </nav>
+    <span class="kicker">تجهيزات الغاز الطبيعي وسخانات الغاز</span>
+    <h1>عمل فتحة مدخنة سخان الغاز والهواية بالكور <bdi class="heading-phone">| 01029834485</bdi></h1>
+    <p class="section-intro">تجهيز <strong>مدخنة سخان الغاز</strong> و<strong>فتحة تهوية سخان الغاز</strong> في حائط مشطب أو خرسانة مسلحة يحتاج تخريمًا دائريًا نظيفًا دون تكسير السيراميك أو المحارة. ننفذ فتحات مدخنة السخان 10 لتر وفتحات هواية الغاز الطبيعي بالكور في 6 أكتوبر والشيخ زايد والقاهرة والجيزة وجميع المحافظات، وفق المقاس والموضع المعتمد من فني الغاز.</p>
+
+    <div class="top-cta">
+      <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">احجز فتحة مدخنة السخان عبر واتساب</a>
+      <a class="outline-btn" href="tel:+201029834485">اتصال مباشر: <bdi>01029834485</bdi></a>
+    </div>
+
+    <nav class="toc-nav" aria-label="محتويات الصفحة">
+      <a href="#sizes">مقاسات فتحة المدخنة والهواية</a>
+      <a href="#outside-shape">شكل المدخنة من الخارج</a>
+      <a href="#installation">تركيب مدخنة سخان الغاز</a>
+      <a href="#steps">خطوات التنفيذ</a>
+      <a href="#cost">سعر وتكلفة الفتحة</a>
+      <a href="#gas-faq">أسئلة شائعة</a>
+    </nav>
+
+    <figure class="guide-figure">
+      <SiteImage src="/images/فتحات-كور-للجدران.webp" alt="عمل فتحة كور دائرية في جدار خرساني لمدخنة سخان الغاز" fetchpriority="high" />
+      <figcaption>تخريم فتحة مدخنة سخان الغاز بالكور يمنحك حافة دائرية نظيفة تحافظ على السيراميك والدهانات المحيطة.</figcaption>
+    </figure>
+
+    <h2 id="sizes">1. مقاسات عمل فتحة مدخنة السخان وفتحة الهواية</h2>
+    <p>قبل طلب <strong>عمل فتحة مدخنة السخان</strong>، اطلب من مهندس أو فني شركة الغاز الطبيعي تحديد علامة الفتحة والقطر النهائي المطلوب. تختلف المقاسات الشائعة حسب نوع السخان (مثل <strong>مدخنة سخان غاز 10 لتر</strong>) ومتطلبات التهوية:</p>
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">نوع الفتحة</th>
+            <th scope="col">المقاس الشائع بالكور</th>
+            <th scope="col">الهدف والملاحظة الأساسية</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">فتحة مدخنة سخان الغاز (10 لتر فأكثر)</th>
+            <td>شائعًا 4 إلى 5 بوصة (10 إلى 12.5 سم)</td>
+            <td>تُحدد بدقة حسب قطر ماسورة مدخنة الموديل وتعليمات شركة الغاز.</td>
+          </tr>
+          <tr>
+            <th scope="row">فتحة تهوية وهواية الغاز الطبيعي</th>
+            <td>شائعًا 4 بوصة (أو حسب معاينة الغاز)</td>
+            <td>تُنفذ للتهوية العلوية أو السفلية وفق اشتراطات المعاينة الرسمية للمكان.</td>
+          </tr>
+          <tr>
+            <th scope="row">فتحة شفاط المطبخ أو الحمام (إضافية)</th>
+            <td>4 إلى 6 بوصة حسب نوع الشفاط</td>
+            <td>يمكن تنفيذها مع فتحة السخان في نفس الزيارة لتوفير وقت وتكلفة الانتقال.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="outside-shape">2. شكل مدخنة سخان الغاز من الخارج وضوابط الأمان</h2>
+    <p>يسأل كثير من العملاء عن <strong>شكل مدخنة سخان الغاز من الخارج</strong> قبل عمل الفتحة؛ لأن مسار الخروج الخارجي يؤثر على أمان السخان وقبول المعاينة:</p>
+    <ul>
+      <li><strong>مخرج مفتوح وآمن:</strong> يجب أن تخرج ماسورة المدخنة إلى هواء طلق (منور مفتوح أو واجهة خارجية مسموح بها) وليس إلى منور مغلق أو غرفة مجاورة.</li>
+      <li><strong>ارتفاع ومسار صاعد:</strong> تُراعى المسافة الرأسية المستقيمة أعلى السخان قبل أول كوع وفق كتالوج السخان وتعليمات شركة الغاز لضمان سحب العادم بصورة طبيعية.</li>
+      <li><strong>الغطاء الخارجي (الطربوش / الكوع):</strong> يُركب غطاء خارجي مناسب لمنع دخول الأمطار أو ارتداد الرياح إلى داخل السخان، مع التأكد من مسافة الأمان عن أي نافذة مجاورة أو وحدة تكييف.</li>
+      <li><strong>موافقة إدارة الكمبوند أو المبنى:</strong> في الكمبوندات يُفضل مراجعة اشتراطات الواجهة قبل تحديد نقطة الخروج الخارجية.</li>
+    </ul>
+
+    <h2 id="installation">3. تركيب مدخنة سخان الغاز: ما دورنا وما دور شركة الغاز؟</h2>
+    <p>لتحقيق أعلى درجات الأمان والوضوح عند <strong>تركيب مدخنة سخان غاز</strong>:</p>
+    <ul>
+      <li><strong>دور إنجاز دريل:</strong> تنفيذ <strong>فتحة مدخنة السخان</strong> و<strong>فتحة تهوية سخان الغاز</strong> في الطوب أو الخرسانة المسلحة بماكينة الكور الماسي، مع حماية التشطيبات والسيراميك وتأمين خروج العينة الخرسانية، ومراجعة تثبيت الجراب أو الماسورة ضمن النطاق المتفق عليه.</li>
+      <li><strong>دور شركة الغاز وتوكيل السخان:</strong> اعتماد موضع السخان ومقاس المدخنة والهواية، وتوصيل خط الغاز الطبيعي واختبار التسريب وتفعيل ضمان السخان.</li>
+    </ul>
+    <p>إذا كان مسار المدخنة يمر بجوار كمرة أو سقف خرساني، راجع <a href="/تخريم-الخرسانة-في-الكمر-والاسقف/">ضوابط فتح كور في الكمر والأسقف الخرسانية</a> قبل اعتماد العلامة.</p>
+
+    <h2 id="steps">4. خطوات تنفيذ فتحة مدخنة السخان في شقة مشطبة</h2>
+    <ol>
+      {steps.map((st) => (
+        <li><strong>{st.name}:</strong> {st.text}</li>
+      ))}
+    </ol>
+
+    <h2 id="cost">5. كيف يُحدد سعر فتحة مدخنة سخان الغاز والهواية؟</h2>
+    <p>بدل الاعتماد على أرقام عشوائية تختلف بين الطوب والخرسانة، يتحدد السعر الفعلي بناءً على: عدد الفتحات (فتحة واحدة أم باقة مدخنة + هواية)، قطر الأسطوانة المطلوب، سماكة الجدار ونوعه (طوب أم خرسانة مسلحة)، الطابق، والمنطقة. لمزيد من التفاصيل راجع <a href="/اسعار-قص-وتخريم-الخرسانة/">دليل أسعار فتحات الكور وقص الخرسانة في مصر</a>.</p>
+
+    <section id="gas-faq" class="guide-faq">
+      <h2>أسئلة شائعة عن فتحة ومدخنة سخان الغاز</h2>
+      {faqs.map(([q, a]) => (
+        <details class="faq-accordion">
+          <summary>{q}</summary>
+          <p class="faq-content">{a}</p>
+        </details>
+      ))}
+    </section>
+
+    <div class="guide-cta-box">
+      <h3>أرسل صورة الحائط والمقاس المعتمد لتحديد التكلفة والموعد</h3>
+      <p>نصل إليك في 6 أكتوبر والشيخ زايد وحدائق أكتوبر والقاهرة والجيزة وجميع محافظات مصر لتنفيذ فتحات مدخنة السخان وهواية الغاز بدقة.</p>
+      <div class="guide-cta-actions">
+        <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">راسلنا عبر واتساب الآن</a>
+        <a class="outline-btn" href="/فتحات-كور-أكتوبر-وزايد/">خدمة فتحات الكور ←</a>
+        <a class="outline-btn" href="/تركيب-شفاط-الحمام/">تركيب شفاط الحمام</a>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+.gas-article { max-width: 900px; line-height: 2.1; }
+.gas-article h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.55; margin: 16px 0 20px; }
+.gas-article h2 { font-size: clamp(21px, 2.8vw, 26px); margin: 38px 0 16px; scroll-margin-top: 100px; }
+.gas-article p { color: var(--text-muted); margin-bottom: 16px; }
+.gas-article ul, .gas-article ol { padding-inline-start: 24px; margin: 16px 0 22px; color: var(--text-muted); }
+.gas-article ul { list-style: disc; }
+.gas-article ol { list-style: decimal; }
+.gas-article li { margin-bottom: 12px; }
+.gas-article li strong { color: var(--text-dark); }
+.gas-article p a { text-decoration: underline; text-underline-offset: 4px; color: var(--primary-dark); font-weight: 600; }
+.top-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 24px; }
+.toc-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 28px; }
+.toc-nav a { background: #e9eddf; padding: 8px 14px; border-radius: 5px; font-size: 13px; font-weight: 600; }
+.guide-figure { margin: 24px 0 30px; border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; background: var(--bg-surface); }
+.guide-figure :global(img) { display: block; width: 100%; height: auto; max-height: 400px; object-fit: cover; }
+.guide-figure figcaption { padding: 14px 18px; font-size: 13px; color: #364740; line-height: 1.8; }
+.spec-table-wrap { overflow-x: auto; margin: 20px 0 28px; border: 1px solid var(--border-soft); border-radius: 8px; background: #ffffff; }
+.spec-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 15px; }
+.spec-table th, .spec-table td { padding: 14px 16px; border-bottom: 1px solid #e6eadc; vertical-align: top; }
+.spec-table thead th { background: var(--primary-dark); color: #ffffff; font-weight: 700; }
+.spec-table tbody th { background: #f5f6ef; color: var(--text-dark); font-weight: 700; width: 30%; }
+.spec-table tbody tr:last-child th, .spec-table tbody tr:last-child td { border-bottom: none; }
+.guide-faq { margin-top: 34px; scroll-margin-top: 100px; }
+.guide-cta-box { padding: 28px; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 10px; margin-top: 36px; }
+.guide-cta-box h3 { margin-top: 0; font-size: 21px; color: var(--text-dark); }
+.guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+@media (max-width: 600px) { .spec-table th, .spec-table td { padding: 11px; font-size: 14px; } }
+</style>

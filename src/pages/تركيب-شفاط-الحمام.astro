@@ -1,0 +1,211 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteImage from '../components/SiteImage.astro';
+
+const pageUrl = 'https://enjazdrill.com/%D8%AA%D8%B1%D9%83%D9%8A%D8%A8-%D8%B4%D9%81%D8%A7%D8%B7-%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85/';
+const waHref = `https://wa.me/201029834485?text=${encodeURIComponent('مرحبًا إنجاز دريل، أريد تأسيس فتحة وتركيب شفاط الحمام.')}`;
+
+const faqs: [string, string][] = [
+  ['ما مقاس فتحة شفاط الحمام بالكور في الحائط أو السقف؟', 'أغلب شفاطات الحمام الدائرية (السقف أو الحائط بماسورة) تحتاج فتحة كور 4 بوصة (10 سم) أو 6 بوصة (15 سم) حسب مقاس الموديل، بينما شفاطات الحمام المربعة (15 أو 20 أو 25 سم) تُحدد فتحتها من مقاس الإطار الخلفي للجهاز.'],
+  ['كيف يتم تركيب شفاط الحمام في السقف (جبس بورد)؟', 'يتطلب تركيب شفاط الحمام في السقف وجود فتحة خروج خارجية بالكور في حائط المنور أو الواجهة أعلى مستوى السقف المعلق، ثم مد دكت ألومنيوم أو ماسورة PVC من الشفاط السقفي إلى الفتحة الخارجية وتثبيت الشفاط في الجبس بورد مع توصيل الكهرباء.'],
+  ['هل يمكن تركيب شفاط الحمام على الشباك الزجاج أو الألوميتال؟', 'نعم، بشرط توافق مقاس الشفاط مع فتحة ضلفة الشباك. إذا تطلب الأمر قص زجاج أو تعديل قطاع ألوميتال فيتولاه فني الزجاج والألوميتال، بينما ننفذ نحن فتحة الحائط الخرساني أو الطوب بالكور وتأسيس الدكت وتركيب الشفاط.'],
+  ['هل عمل فتحة شفاط الحمام بالكور يكسر السيراميك؟', 'استخدام ماكينة الكور الماسي بالتبريد المائي يقطع السيراميك والجدار بدقة دائرية عالية مقارنة بالتكسير اليدوي. نراجع حالة السيراميك وخلوه من التفريغ (التطبيل) قبل التشغيل ونجهز الحماية المناسبة للحمام.'],
+  ['هل يشمل التركيب توصيل سلك الشفاط بمفتاح الإضاءة؟', 'نراجع توفر مصدر كهرباء جاهز عند نقطة الشفاط قبل التثبيت. تأسيس خط كهرباء جديد أو سحب أسلاك داخل الحائط أو السقف يتم عبر كهربائي مختص لضمان العزل الآمن ضد رطوبة الحمام.'],
+];
+
+const steps = [
+  { name: 'تحديد نوع وموديل شفاط الحمام', text: 'معرفة هل الشفاط حائطي، سقفي بدكت، أم شباك، ومقاس الإطار أو قطر ماسورة الطرد (4 أو 6 بوصة).' },
+  { name: 'تحديد مكان الفتحة ومسار التهوية', text: 'اختيار أعلى نقطة آمنة بعيدًا عن مواسير المياه والكهرباء مع مراجعة جهة الخروج إلى المنور أو الخارج.' },
+  { name: 'تخريم فتحة الكور وتجهيز الدكت', text: 'حماية السيراميك والأدوات الصحية وتنفيذ فتحة الكور الدائرية وتركيب الماسورة والغطاء الخارجي المانع للحشرات.' },
+  { name: 'تثبيت الشفاط ومراجعة الإحكام', text: 'تثبيت الشفاط بإحكام وعزل الحواف ضد الرطوبة واختبار السحب عند جاهزية التغذية الكهربائية.' },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${pageUrl}#service`,
+  name: 'تركيب شفاط الحمام وتأسيس فتحة الكور (حائط، شباك، سقف)',
+  description: 'تأسيس فتحة شفاط الحمام بالكور ومد الدكت وتركيب شفاطات الحمام في الحائط أو السقف أو الشباك في 6 أكتوبر والشيخ زايد والقاهرة والجيزة.',
+  url: pageUrl,
+  image: new URL('/images/فتحات-كور-للسباكة.webp', 'https://enjazdrill.com').href,
+  provider: { '@id': 'https://enjazdrill.com/#business' },
+  areaServed: [
+    { '@type': 'City', name: 'مدينة 6 أكتوبر' },
+    { '@type': 'City', name: 'الشيخ زايد' },
+    { '@type': 'AdministrativeArea', name: 'القاهرة' },
+    { '@type': 'AdministrativeArea', name: 'الجيزة' },
+    { '@type': 'Country', name: 'مصر' },
+  ],
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://enjazdrill.com/' },
+    { '@type': 'ListItem', position: 2, name: 'الخدمات', item: 'https://enjazdrill.com/%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/' },
+    { '@type': 'ListItem', position: 3, name: 'تركيب شفاط الحمام', item: pageUrl },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'طريقة تأسيس وتركيب شفاط الحمام في الحائط أو السقف',
+  step: steps.map((st, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: st.name,
+    text: st.text,
+  })),
+};
+---
+<Layout
+  title="تركيب شفاط الحمام وعمل فتحة الكور | إنجاز دريل"
+  description="فني تركيب شفاط الحمام وتأسيس فتحة الكور 4 بوصة للحائط أو الشباك أو السقف في 6 أكتوبر والشيخ زايد والقاهرة والجيزة بمقاس دقيق."
+  canonical={pageUrl}
+  ogImage="/images/فتحات-كور-للسباكة.webp"
+  ogImageAlt="تأسيس فتحة كور وتركيب شفاط الحمام في الجدار أو السقف - إنجاز دريل"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+
+  <article class="home-wrap home-section bath-article">
+    <nav class="page-breadcrumb" aria-label="مسار الصفحة">
+      <a href="/">الرئيسية</a> / <a href="/الخدمات/">الخدمات</a> / <span>تركيب شفاط الحمام</span>
+    </nav>
+    <span class="kicker">تأسيس وتهوية الحمامات بدون تكسير</span>
+    <h1>تركيب شفاط الحمام وعمل فتحة الكور <bdi class="heading-phone">| 01029834485</bdi></h1>
+    <p class="section-intro">التهوية الجيدة في الحمام تمنع تراكم البخار والرطوبة وتلف الدهانات والجبس بورد. نقدم خدمة <strong>عمل فتحة شفاط الحمام بالكور</strong> وتأسيس مسار الدكت و<strong>تركيب شفاط الحمام</strong> (حائطي، سقفي، أو على تجهيز شباك) في 6 أكتوبر والشيخ زايد والقاهرة والجيزة بدقة تحافظ على سيراميك الحمام.</p>
+
+    <div class="top-cta">
+      <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">احجز فني شفاط الحمام عبر واتساب</a>
+      <a class="outline-btn" href="tel:+201029834485">اتصال مباشر: <bdi>01029834485</bdi></a>
+    </div>
+
+    <nav class="toc-nav" aria-label="محتويات الصفحة">
+      <a href="#bath-types">أنواع التركيب (سقف / شباك / حائط)</a>
+      <a href="#bath-ceiling">تركيب شفاط الحمام في السقف</a>
+      <a href="#bath-window">تركيب شفاط الحمام على الشباك</a>
+      <a href="#bath-steps">خطوات التنفيذ</a>
+      <a href="#bath-faq">أسئلة شائعة</a>
+    </nav>
+
+    <figure class="guide-figure">
+      <SiteImage src="/images/فتحات-كور-للسباكة.webp" alt="عمل فتحة كور دائرية نظيفة في الحمام للتهوية والشفاط والسباكة" fetchpriority="high" />
+      <figcaption>تخريم فتحة شفاط الحمام بالكور بالقطر المطابق للموديل يمنع تلف السيراميك ويحكم عزل المسار ضد الرطوبة.</figcaption>
+    </figure>
+
+    <h2 id="bath-types">1. مقارنة طرق تركيب شفاط الحمام ومتطلبات كل طريقة</h2>
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">طريقة التركيب</th>
+            <th scope="col">المقاس والفتحة المطلوبة</th>
+            <th scope="col">متى تكون الأنسب؟</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">شفاط الحمام في السقف (سقفي بدكت)</th>
+            <td>فتحة كور 4 أو 6 بوصة أعلى الجبس + دكت خارجي</td>
+            <td>للحمامات الداخلية التي لا تطل على منور مباشر أو التي بها سقف جبس بورد.</td>
+          </tr>
+          <tr>
+            <th scope="row">شفاط الحمام في الحائط</th>
+            <td>فتحة كور دائرية (4–6 بوصة) أو فتحة إطار مطابقة للموديل</td>
+            <td>عند وجود جدار يطل مباشرة على المنور أو الواجهة الخارجية.</td>
+          </tr>
+          <tr>
+            <th scope="row">شفاط الحمام على الشباك</th>
+            <td>حسب مقاس الإطار الخلفي للشفاط (مثل 15–25 سم)</td>
+            <td>عند وجود شباك حمام مناسب وتنسيق فتحة الزجاج أو الألوميتال مع فني الشباك.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="bath-ceiling">2. طريقة تركيب شفاط الحمام في السقف (الجبس بورد)</h2>
+    <p>تزداد طلبات <strong>تركيب شفاط الحمام في السقف</strong> في الشقق الحديثة ذات الأسقف المعلقة. لضمان سحب قوي بدون رجوع روائح:</p>
+    <ul>
+      <li><strong>تأسيس فتحة الكور قبل غلق الجبس:</strong> يُفضل عمل <a href="/فتحات-كور-أكتوبر-وزايد/">فتحة كور 4 بوصة أو 6 بوصة</a> في الجدار الخرساني فوق منسوب السقف المعلق وتثبيت الجراب والرداد الخارجي قبل إغلاق الجبس بورد.</li>
+      <li><strong>اختيار دكت مناسب ومشدود:</strong> استخدام ماسورة PVC أو دكت ألومنيوم معزول ومشدود بأقل عدد انحناءات حتى لا يتجمع بخار الماء داخل الخرطوم.</li>
+      <li><strong>رداد مانع للروائح والحشرات:</strong> التأكد من وجود بوابة خلفية (رداد) تفتح مع تشغيل الشفاط وتغلق تلقائيًا عند إيقافه.</li>
+    </ul>
+
+    <h2 id="bath-window">3. تركيب شفاط الحمام على الشباك أو الحائط المشطب</h2>
+    <p>عند الرغبة في <strong>تركيب شفاط الحمام على الشباك</strong> (مثل شفاطات توشيبا أو فريش مقاس 15–20 سم)، أرسل لنا صورة الشباك وموديل الشفاط لنوضح ما إذا كان يحتاج تجهيز فتحة في الحائط بالكور أم تعديل ضلفة الزجاج/الألوميتال مع فني الشباك. أما في حالة وجود حائط مكسو بالسيراميك، فننفذ الفتحة بالكور الماسي بدقة مع مراجعة مسار مواسير السباكة والكهرباء المخفية خلف السيراميك أولًا.</p>
+    <p>وللمطابخ، يمكنك مراجعة <a href="/تركيب-شفاط-المطبخ/">خدمة فني تركيب شفاط المطبخ</a> و<a href="/دليل-تركيب-شفاط-المطبخ/">دليل طريقة تركيب شفاط المطبخ بالمقاسات</a>.</p>
+
+    <h2 id="bath-steps">4. خطوات تأسيس وتركيب الشفاط في الحمام</h2>
+    <ol>
+      {steps.map((st) => (
+        <li><strong>{st.name}:</strong> {st.text}</li>
+      ))}
+    </ol>
+    <p>إذا كنت تجهز الحمام أيضًا لسخان غاز، يمكننا تنفيذ <a href="/فتحة-مدخنة-سخان-الغاز/">فتحة مدخنة سخان الغاز وهواية الغاز بالكور</a> في نفس الزيارة لتوفير التكلفة والوقت.</p>
+
+    <section id="bath-faq" class="guide-faq">
+      <h2>أسئلة شائعة عن تركيب شفاط الحمام</h2>
+      {faqs.map(([q, a]) => (
+        <details class="faq-accordion">
+          <summary>{q}</summary>
+          <p class="faq-content">{a}</p>
+        </details>
+      ))}
+    </section>
+
+    <div class="guide-cta-box">
+      <h3>أرسل صورة الحمام وموديل الشفاط لنجهز لك التكلفة والموعد</h3>
+      <p>نخدم 6 أكتوبر والشيخ زايد وحدائق أكتوبر والقاهرة والجيزة. وضّح المنطقة ونوع السطح (حائط، سقف، أم شباك) وهل تحتاج فتحة كور جديدة.</p>
+      <div class="guide-cta-actions">
+        <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">اطلب فني شفاط الحمام عبر واتساب</a>
+        <a class="outline-btn" href="/تركيب-شفاط-المطبخ/">تركيب شفاط المطبخ ←</a>
+        <a class="outline-btn" href="/اسعار-قص-وتخريم-الخرسانة/">دليل الأسعار</a>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+.bath-article { max-width: 900px; line-height: 2.1; }
+.bath-article h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.55; margin: 16px 0 20px; }
+.bath-article h2 { font-size: clamp(21px, 2.8vw, 26px); margin: 38px 0 16px; scroll-margin-top: 100px; }
+.bath-article p { color: var(--text-muted); margin-bottom: 16px; }
+.bath-article ul, .bath-article ol { padding-inline-start: 24px; margin: 16px 0 22px; color: var(--text-muted); }
+.bath-article ul { list-style: disc; }
+.bath-article ol { list-style: decimal; }
+.bath-article li { margin-bottom: 12px; }
+.bath-article li strong { color: var(--text-dark); }
+.bath-article p a { text-decoration: underline; text-underline-offset: 4px; color: var(--primary-dark); font-weight: 600; }
+.top-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 24px; }
+.toc-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 28px; }
+.toc-nav a { background: #e9eddf; padding: 8px 14px; border-radius: 5px; font-size: 13px; font-weight: 600; }
+.guide-figure { margin: 24px 0 30px; border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; background: var(--bg-surface); }
+.guide-figure :global(img) { display: block; width: 100%; height: auto; max-height: 400px; object-fit: cover; }
+.guide-figure figcaption { padding: 14px 18px; font-size: 13px; color: #364740; line-height: 1.8; }
+.spec-table-wrap { overflow-x: auto; margin: 20px 0 28px; border: 1px solid var(--border-soft); border-radius: 8px; background: #ffffff; }
+.spec-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 15px; }
+.spec-table th, .spec-table td { padding: 14px 16px; border-bottom: 1px solid #e6eadc; vertical-align: top; }
+.spec-table thead th { background: var(--primary-dark); color: #ffffff; font-weight: 700; }
+.spec-table tbody th { background: #f5f6ef; color: var(--text-dark); font-weight: 700; width: 30%; }
+.spec-table tbody tr:last-child th, .spec-table tbody tr:last-child td { border-bottom: none; }
+.guide-faq { margin-top: 34px; scroll-margin-top: 100px; }
+.guide-cta-box { padding: 28px; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 10px; margin-top: 36px; }
+.guide-cta-box h3 { margin-top: 0; font-size: 21px; color: var(--text-dark); }
+.guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+@media (max-width: 600px) { .spec-table th, .spec-table td { padding: 11px; font-size: 14px; } }
+</style>

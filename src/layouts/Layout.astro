@@ -53,6 +53,9 @@ const navLinks = [
 
 const footerLinks = [
   ...navLinks,
+  { href: '/فتحة-مدخنة-سخان-الغاز', label: 'فتحة مدخنة السخان' },
+  { href: '/تركيب-شفاط-الحمام', label: 'شفاط الحمام' },
+  { href: '/تزريع-اشاير-الخرسانة', label: 'تزريع الأشاير' },
   { href: '/دليل-تركيب-شفاط-المطبخ', label: 'دليل تركيب الشفاط' },
   { href: '/تخريم-الخرسانة-في-الكمر-والاسقف', label: 'فتح كور في الكمر' },
   { href: '/مناطق-الخدمة', label: 'مناطق الخدمة' },
@@ -99,8 +102,10 @@ const schemaGraph: Record<string, unknown>[] = [
       'قص الخرسانة بالمنشار الماسي',
       'تخريم الخرسانة بالكور',
       'عمل فتحات كور للسباكة والتكييف والغاز',
+      'عمل فتحة مدخنة سخان الغاز وهواية الغاز الطبيعي',
       'فتح كور في الكمر والأسقف والجدران',
-      'تأسيس وتركيب شفاطات المطبخ والدكت',
+      'تزريع أشاير الحديد في الخرسانة',
+      'تأسيس وتركيب شفاطات المطبخ والحمام والدكت',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -128,6 +133,30 @@ const schemaGraph: Record<string, unknown>[] = [
             '@type': 'Service',
             name: 'تأسيس وتركيب شفاط المطبخ',
             url: 'https://enjazdrill.com/%D8%AA%D8%B1%D9%83%D9%8A%D8%A8-%D8%B4%D9%81%D8%A7%D8%B7-%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE/',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'عمل فتحة مدخنة سخان الغاز والهواية بالكور',
+            url: 'https://enjazdrill.com/%D9%81%D8%AA%D8%AD%D8%A9-%D9%85%D8%AF%D8%AE%D9%86%D8%A9-%D8%B3%D8%AE%D8%A7%D9%86-%D8%A7%D9%84%D8%BA%D8%A7%D8%B2/',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'تركيب شفاط الحمام وعمل فتحة الكور',
+            url: 'https://enjazdrill.com/%D8%AA%D8%B1%D9%83%D9%8A%D8%A8-%D8%B4%D9%81%D8%A7%D8%B7-%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85/',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'تزريع أشاير الحديد وتدعيم الخرسانة',
+            url: 'https://enjazdrill.com/%D8%AA%D8%B2%D8%B1%D9%8A%D8%B9-%D8%A7%D8%B4%D8%A7%D9%8A%D8%B1-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/',
           },
         },
       ],

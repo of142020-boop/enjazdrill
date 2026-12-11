@@ -1,0 +1,208 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteImage from '../components/SiteImage.astro';
+
+const pageUrl = 'https://enjazdrill.com/%D8%AA%D8%AE%D8%B1%D9%8A%D9%85-%D8%A7%D9%84%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%85%D8%B1-%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D9%82%D9%81/';
+const waHref = `https://wa.me/201029834485?text=${encodeURIComponent('مرحبًا إنجاز دريل، أريد مراجعة عمل فتحة كور في كمرة أو سقف خرساني.')}`;
+
+const faqs: [string, string][] = [
+  ['هل يجوز فتح كور في الكمر الخرساني لتمرير ماسورة صرف أو تكييف؟', 'لا يُسمح بفتح كور في الكمر عشوائيًا أبدًا. يجب أن يراجع مهندس إنشائي المخطط وموضع التسليح والكانات ويعتمد القطر والموقع الآمن (بعيدًا عن مناطق القص العالي والحديد السفلي الرئيسي) قبل تشغيل ماكينة الكور.'],
+  ['ما الفرق بين تخريم السقف الخرساني وتخريم الحائط؟', 'في تخريم السقف الخرساني يلزم تأمين الدور الأسفل بالكامل لاستقبال العينة الخرسانية ومياه التبريد، ومراجعة أماكن الأعصاب أو التسليح الرئيسي في البلاطة، بينما في الجدار نراجع جانبي الحائط ومسار التمديدات المدفونة.'],
+  ['هل يمكن عمل فتحة كور 4 بوصة أو 6 بوصة للشفاط أو الصرف بدون تكسير؟', 'نعم، تُنفذ فتحات الكور بأسطوانات ماسية مخصصة لأقطار 4 و6 بوصة وأقطار أخرى بدقة دائرية نظيفة، مع تجهيز حماية للتشطيبات واحتواء مياه التبريد.'],
+  ['متى نحتاج قص الخرسانة بالمنشار بدل فتحات الكور؟', 'إذا كانت الفتحة المطلوبة مستطيلة أو واسعة (مثل منور خدمات كبير أو باب أو شباك أو فتحة سلم)، يكون قص الخرسانة بالمنشار الماسي هو الحل الأنسب وفق خطة هندسية معتمدة.'],
+];
+
+const steps = [
+  { name: 'تحديد العنصر الخرساني بدقة', text: 'توضيح هل الفتحة في جدار طوب/خرسانة، بلاطة سقف، أم كمرة حاملة، مع ذكر السماكة المعروفة.' },
+  { name: 'الحصول على الاعتماد الإنشائي عند اللزوم', text: 'اعتماد موضع وقطر الفتحة من المهندس المختص عند اختراق كمرة أو بلاطة أو جدار حامل.' },
+  { name: 'تأمين الجانب المقابل ومحيط العمل', text: 'تأمين الدور السفلي في أعمال الأسقف وحماية السيراميك والوحدات وتجهيز تجميع مياه التبريد.' },
+  { name: 'التثبيت وتنفيذ فتحة الكور', text: 'تثبيت قاعدة ماكينة الكور بدقة وتنفيذ التخريم بالقطر المطلوب ومراجعة نظافة الحافة والتسليم.' },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'دليل فتح كور في الكمر والأسقف وتخريم الخرسانة بأمان',
+  description: 'الضوابط الفنية لفتح كور في الكمر والأسقف والجدران الخرسانية، اختيار أقطار 4 و6 بوصة للسباكة والتكييف والشفاط، وتجهيز الموقع قبل التخريم.',
+  image: new URL('/images/تخريم-خرسانة-للسقف.webp', 'https://enjazdrill.com').href,
+  inLanguage: 'ar-EG',
+  author: { '@id': 'https://enjazdrill.com/#business' },
+  publisher: { '@id': 'https://enjazdrill.com/#business' },
+  mainEntityOfPage: pageUrl,
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://enjazdrill.com/' },
+    { '@type': 'ListItem', position: 2, name: 'فتحات الكور وتخريم الخرسانة', item: 'https://enjazdrill.com/%D9%81%D8%AA%D8%AD%D8%A7%D8%AA-%D9%83%D9%88%D8%B1-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1-%D9%88%D8%B2%D8%A7%D9%8A%D8%AF/' },
+    { '@type': 'ListItem', position: 3, name: 'فتح كور في الكمر والأسقف', item: pageUrl },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'خطوات تجهيز وتنفيذ فتح كور في الكمر والأسقف الخرسانية',
+  step: steps.map((st, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: st.name,
+    text: st.text,
+  })),
+};
+---
+<Layout
+  title="فتح كور في الكمر وتخريم الخرسانة | إنجاز دريل"
+  description="دليل فتح كور في الكمر والأسقف والجدران الخرسانية: متى يُسمح بتخريم الكمر، أقطار 4 و6 بوصة، فتحة كور للشفاط والتكييف، وضوابط السلامة."
+  canonical={pageUrl}
+  ogImage="/images/تخريم-خرسانة-للسقف.webp"
+  ogImageAlt="تخريم الأسقف الخرسانية وعمل فتحات كور دقيقة - إنجاز دريل"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+
+  <article class="home-wrap home-section guide-article">
+    <nav class="page-breadcrumb" aria-label="مسار الصفحة">
+      <a href="/">الرئيسية</a> / <a href="/فتحات-كور-أكتوبر-وزايد/">فتحات الكور</a> / <span>فتح كور في الكمر والأسقف</span>
+    </nav>
+    <span class="kicker">دليل السلامة والتنفيذ الهندسي</span>
+    <h1>فتح كور في الكمر والأسقف وتخريم الخرسانة <bdi class="heading-phone">| 01029834485</bdi></h1>
+    <p class="section-intro">عمل فتحات بالكور في الجدران يختلف جذريًا عن <strong>فتح كور في الكمر</strong> أو <strong>تخريم السقف الخرساني</strong>. يوضح هذا الدليل الضوابط الإنشائية الأساسية، وأشهر أقطار فتحات السباكة والتكييف والشفاط، وما تحتاج تجهيزه قبل طلب <a href="/فتحات-كور-أكتوبر-وزايد/">صنايعي ومقاول فتحات كور</a>.</p>
+
+    <nav class="toc-nav" aria-label="محتويات الدليل">
+      <a href="#beams">ضوابط فتح كور في الكمر</a>
+      <a href="#slabs-walls">مقارنة الكمر والسقف والجدار</a>
+      <a href="#diameters">أقطار 4 و6 بوصة</a>
+      <a href="#steps">خطوات التنفيذ</a>
+      <a href="#guide-faq">الأسئلة الشائعة</a>
+    </nav>
+
+    <figure class="guide-figure">
+      <SiteImage src="/images/تخريم-خرسانة-للسقف.webp" alt="أعمال تخريم الأسقف الخرسانية بالكور لتمرير مواسير الخدمات" fetchpriority="high" />
+      <figcaption>تخريم الخرسانة في الأسقف يتطلب مراجعة الجهة السفلية وتأمين منطقة سقوط العينة الخرسانية ومياه التبريد.</figcaption>
+    </figure>
+
+    <h2 id="beams">1. متى يُسمح بفتح كور في الكمر الخرساني؟</h2>
+    <p>الكمرة عنصر إنشائي رئيسي ينقل أحمال البلاطات إلى الأعمدة، لذلك فإن <strong>فتح كور في الكمر</strong> بدون مراجعة هندسية قد يُعرض التسليح الرئيسي للقطع ويُضعف قدرة الكمرة. قبل حجز المعدة لتخريم أي كمرة:</p>
+    <ul>
+      <li><strong>اعتماد المهندس الإنشائي أولًا:</strong> يحدد المهندس الموضع والقطر المسموح به والمسافة الآمنة عن وجه العمود وعن حديد التسليح السفلي والعلوي.</li>
+      <li><strong>فحص البدائل المعمارية:</strong> كثيرًا ما يمكن تمرير ماسورة التكييف أو الشفاط أسفل الكمرة داخل بيت نور أو سقف معلق بدل اختراق الكمرة نفسها.</li>
+      <li><strong>تجنب الفتحات المتجاورة:</strong> لا تُنفذ عدة فتحات متلاصقة داخل كمرة واحدة دون حساب المسافات البينية وتفاصيل التدعيم إن لزم.</li>
+    </ul>
+
+    <h2 id="slabs-walls">2. مقارنة سريعة: تخريم الجدران vs الأسقف vs الكمر</h2>
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">العنصر</th>
+            <th scope="col">الاستخدامات الشائعة</th>
+            <th scope="col">متطلبات المراجعة والتجهيز</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">الجدران (طوب أو خرسانة)</th>
+            <td>فتحة كور للشفاط، التكييف، الغاز الطبيعي، ومدخنة السخان.</td>
+            <td>فحص جانبي الجدار والتمديدات الكهربائية والمائية المدفونة، واعتماد المهندس إذا كان الجدار حاملًا.</td>
+          </tr>
+          <tr>
+            <th scope="row">الأسقف والأرضيات</th>
+            <td>فتحات كور للسباكة والصرف الصحي وصواعد الكابلات والمياه.</td>
+            <td>تأمين الدور السفلي والوصول إليه، التحقق من نوع البلاطة (عادي/فلات سلاب/هوردى)، وتجميع المياه.</td>
+          </tr>
+          <tr>
+            <th scope="row">الكمر والأعمدة</th>
+            <td>حالات اضطرارية لمسارات دكت أو مواسير رئيسية.</td>
+            <td><strong>اعتماد إنشائي مكتوب إلزامي</strong> يحدد القطر والموقع الدقيق قبل بدء أي عمل.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="diameters">3. أشهر أقطار فتحات الكور (4 بوصة، 6 بوصة، وغيرها)</h2>
+    <p>عند طلب <strong>عمل فتحات بالكور</strong>، اطلب من فني التمديدات (السباك أو فني التكييف أو مهندس التهوية) تحديد <strong>القطر النهائي المطلوب للفتحة</strong> شاملًا الجراب أو العزل:</p>
+    <ul>
+      <li><strong>فتحات التكييف (شائعًا 2 إلى 3 بوصة):</strong> تكفي لحزمة مواسير النحاس وخرطوم الصرف والعزل مع ميل خفيف نحو الخارج حسب توجيه فني التكييف.</li>
+      <li><strong>فتحات السباكة والصرف (شائعًا 4 إلى 5 بوصة):</strong> تُحدد حسب مقاس ماسورة الصرف ووجود جراب أو عزل حولها داخل البلاطة.</li>
+      <li><strong>فتحة كور للشفاط والتهوية (شائعًا 5 إلى 6 بوصة / 12–15 سم):</strong> تُراجع من مخرج الدكت الخاص بموديل الشفاط، كما هو موضح في <a href="/دليل-تركيب-شفاط-المطبخ/">دليل مقاسات شفاط المطبخ</a>.</li>
+      <li><strong>الفتحات المستطيلة أو الواسعة:</strong> عندما تتطلب المهمة فتحة مربعة أو كبيرة لباب أو منور، ننتقل إلى <a href="/قص-خرسانة/">قص الخرسانة بالمنشار الماسي</a> بدل تجميع فتحات كور عشوائية.</li>
+    </ul>
+
+    <figure class="guide-figure">
+      <SiteImage src="/images/عمل-فتحات-كور-للأرضيات.webp" alt="عمل فتحات كور في الأرضيات الخرسانية لتمرير مواسير الصرف والخدمات" loading="lazy" />
+      <figcaption>تثبيت قاعدة ماكينة الكور يضمن استقامة الفتحة ونظافة الحواف في الأرضيات والأسقف الخرسانية.</figcaption>
+    </figure>
+
+    <h2 id="steps">4. خطوات تجهيز طلب تخريم الخرسانة قبل الزيارة</h2>
+    <ol>
+      {steps.map((st) => (
+        <li><strong>{st.name}:</strong> {st.text}</li>
+      ))}
+    </ol>
+    <p>للتعرف على تفاصيل حساب التكلفة حسب القطر والسماكة والعدد، راجع <a href="/اسعار-قص-وتخريم-الخرسانة/">صفحة أسعار فتحات الكور وقص الخرسانة في مصر</a>.</p>
+
+    <section id="guide-faq" class="guide-faq">
+      <h2>أسئلة شائعة عن فتح كور في الكمر والأسقف</h2>
+      {faqs.map(([q, a]) => (
+        <details class="faq-accordion">
+          <summary>{q}</summary>
+          <p class="faq-content">{a}</p>
+        </details>
+      ))}
+    </section>
+
+    <div class="guide-cta-box">
+      <h3>جهّز صور الموضع والمقاس وتواصل مع صنايعي الكور</h3>
+      <p>ننفذ فتحات الكور في 6 أكتوبر والشيخ زايد والقاهرة والجيزة وجميع محافظات مصر بعد مراجعة المقاسات وظروف الموقع.</p>
+      <div class="guide-cta-actions">
+        <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">أرسل صور الموقع عبر واتساب</a>
+        <a class="outline-btn" href="/فتحات-كور-أكتوبر-وزايد/">صفحة خدمة فتحات الكور ←</a>
+        <a class="outline-btn" href="/المحافظات/">تغطية جميع المحافظات</a>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+.guide-article { max-width: 900px; line-height: 2.1; }
+.guide-article h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.55; margin: 16px 0 20px; }
+.guide-article h2 { font-size: clamp(21px, 2.8vw, 26px); margin: 38px 0 16px; scroll-margin-top: 100px; }
+.guide-article p { color: var(--text-muted); margin-bottom: 16px; }
+.guide-article ul, .guide-article ol { padding-inline-start: 24px; margin: 16px 0 22px; color: var(--text-muted); }
+.guide-article ul { list-style: disc; }
+.guide-article ol { list-style: decimal; }
+.guide-article li { margin-bottom: 12px; }
+.guide-article li strong { color: var(--text-dark); }
+.guide-article p a { text-decoration: underline; text-underline-offset: 4px; color: var(--primary-dark); font-weight: 600; }
+.toc-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 28px; }
+.toc-nav a { background: #e9eddf; padding: 8px 14px; border-radius: 5px; font-size: 13px; font-weight: 600; }
+.guide-figure { margin: 24px 0 30px; border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; background: var(--bg-surface); }
+.guide-figure :global(img) { display: block; width: 100%; height: auto; max-height: 400px; object-fit: cover; }
+.guide-figure figcaption { padding: 14px 18px; font-size: 13px; color: #364740; line-height: 1.8; }
+.spec-table-wrap { overflow-x: auto; margin: 20px 0 28px; border: 1px solid var(--border-soft); border-radius: 8px; background: #ffffff; }
+.spec-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 15px; }
+.spec-table th, .spec-table td { padding: 14px 16px; border-bottom: 1px solid #e6eadc; vertical-align: top; }
+.spec-table thead th { background: var(--primary-dark); color: #ffffff; font-weight: 700; }
+.spec-table tbody th { background: #f5f6ef; color: var(--text-dark); font-weight: 700; width: 26%; }
+.spec-table tbody tr:last-child th, .spec-table tbody tr:last-child td { border-bottom: none; }
+.guide-faq { margin-top: 34px; scroll-margin-top: 100px; }
+.guide-cta-box { padding: 28px; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 10px; margin-top: 36px; }
+.guide-cta-box h3 { margin-top: 0; font-size: 21px; color: var(--text-dark); }
+.guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+@media (max-width: 600px) { .spec-table th, .spec-table td { padding: 11px; font-size: 14px; } }
+</style>

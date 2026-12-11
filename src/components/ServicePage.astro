@@ -23,7 +23,13 @@ const serviceSchema = {
   url,
   image: new URL(`/images/${s.image}`, 'https://enjazdrill.com').href,
   provider: { '@id': 'https://enjazdrill.com/#business' },
-  areaServed: { '@type': 'Country', name: 'Egypt' },
+  areaServed: [
+    { '@type': 'City', name: 'مدينة 6 أكتوبر' },
+    { '@type': 'City', name: 'الشيخ زايد' },
+    { '@type': 'AdministrativeArea', name: 'القاهرة' },
+    { '@type': 'AdministrativeArea', name: 'الجيزة' },
+    { '@type': 'Country', name: 'مصر' },
+  ],
 };
 
 const breadcrumbSchema = {
@@ -35,6 +41,28 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 3, name: s.title, item: url },
   ],
 };
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: s.faq.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: s.howToName,
+  step: s.howToSteps.map((step, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: step.name,
+    text: step.text,
+  })),
+};
 ---
 <Layout
   title={s.metaTitle}
@@ -45,6 +73,8 @@ const breadcrumbSchema = {
 >
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
 
   <article class="home-wrap home-section service-article">
     <nav class="page-breadcrumb" aria-label="مسار الصفحة">
@@ -52,6 +82,12 @@ const breadcrumbSchema = {
     </nav>
     <h1>{s.title} <bdi class="heading-phone">| 01029834485</bdi></h1>
     <p class="section-intro">{s.intro}</p>
+
+    <div class="service-top-cta">
+      <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">{s.ctaButton}</a>
+      <a class="outline-btn" href="tel:+201029834485">اتصال مباشر: <bdi>01029834485</bdi></a>
+    </div>
+
     <SiteImage class="service-cover" src={`/images/${s.image}`} alt={s.imageAlt} width="1200" height="800" fetchpriority="high" />
 
     {s.slug === 'تركيب-شفاط-المطبخ' && <HoodGuide />}
@@ -78,7 +114,14 @@ const breadcrumbSchema = {
     </div>
 
     <div class="service-footer-links">
+      <p><a href="/اسعار-قص-وتخريم-الخرسانة/">راجع دليل أسعار فتحات الكور وقص الخرسانة وتجهيز عرض السعر</a></p>
       <p><a href="/مناطق-الخدمة/">مناطق الخدمة وتجهيز الزيارة في أكتوبر وزايد والقاهرة والجيزة</a></p>
+      {s.slug === 'تركيب-شفاط-المطبخ' && (
+        <p>تجهّز مطبخك الآن؟ اقرأ <a href="/دليل-تركيب-شفاط-المطبخ/">الدليل العملي لطريقة تركيب شفاط المطبخ والمقاسات والارتفاع</a>.</p>
+      )}
+      {s.slug === 'فتحات-كور-أكتوبر-وزايد' && (
+        <p>لديك فتحة في كمرة أو سقف؟ راجع <a href="/تخريم-الخرسانة-في-الكمر-والاسقف/">دليل فتح كور في الكمر والأسقف الخرسانية</a>.</p>
+      )}
       {s.slug !== 'تركيب-شفاط-المطبخ' && (
         <p>ننفذ هذه الخدمة في جميع محافظات مصر. <a href="/المحافظات/">اختر محافظتك لتنسيق الانتقال وطلب السعر</a>.</p>
       )}
@@ -100,6 +143,12 @@ const breadcrumbSchema = {
 .service-article p, .service-article li { line-height: 2.1; margin-bottom: 14px; }
 .service-article ul { list-style: disc; padding-inline-start: 24px; }
 .service-article p a, .service-article li a { text-decoration: underline; text-underline-offset: 5px; }
+.service-top-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 24px;
+}
 .service-cover {
   width: 100%;
   height: auto;

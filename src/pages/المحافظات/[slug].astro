@@ -52,16 +52,29 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 3, name: g.label, item: url },
   ],
 };
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: content.question,
+      acceptedAnswer: { '@type': 'Answer', text: content.answer },
+    },
+  ],
+};
 ---
 <Layout
   ogImage="/images/تخريم-خرسانة-كور.webp"
-  ogImageAlt={`خدمات تخريم الخرسانة بالكور وقص الخرسانة في ${g.label} - إنجاز دريل`}
-  title={`كور وقص خرسانة في ${g.label} | إنجاز دريل`}
+  ogImageAlt={`صنايعي كور وقص خرسانة في ${g.label} - إنجاز دريل`}
+  title={`صنايعي كور وقص خرسانة في ${g.label} | إنجاز دريل`}
   description={description}
   canonical={url}
 >
   <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <article data-governorate={g.label} class="home-wrap home-section local-page">
     <nav class="page-breadcrumb" aria-label="مسار الصفحة"><a href="/">الرئيسية</a> / <a href="/المحافظات/">المحافظات</a> / <span>{g.label}</span></nav>
     <h1>قص وتخريم الخرسانة وفتحات الكور في {g.label} <bdi class="heading-phone">| 01029834485</bdi></h1>
@@ -109,8 +122,10 @@ const breadcrumbSchema = {
       <h2>تفاصيل الخدمة الفنية</h2>
       <p>اختر الدليل المرتبط بمهمتك لمراجعة الاستخدامات والمقاسات والتجهيزات.</p>
       <ul>
-        <li><a href="/فتحات-كور-أكتوبر-وزايد/">فتحات الكور وتخريم الخرسانة</a></li>
-        <li><a href="/قص-خرسانة/">قص الجدران والأسقف بالمنشار</a></li>
+        <li><a href="/فتحات-كور-أكتوبر-وزايد/">صنايعي كور وتخريم فتحات الكور</a></li>
+        <li><a href="/قص-خرسانة/">قص الخرسانة بالمنشار الماسي للجدران والأسقف</a></li>
+        <li><a href="/تخريم-الخرسانة-في-الكمر-والاسقف/">دليل فتح كور في الكمر والأسقف الخرسانية</a></li>
+        <li><a href="/اسعار-قص-وتخريم-الخرسانة/">دليل أسعار فتحات الكور وقص الخرسانة</a></li>
       </ul>
     </section>
     <p><a href="/المحافظات/">استعرض جميع المحافظات ومناطق التنفيذ ←</a></p>

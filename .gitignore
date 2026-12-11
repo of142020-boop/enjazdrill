@@ -24,5 +24,7 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# Local screenshots used to review changes
+# Local screenshots and SEO audit reports
 /preview-*.png
+/reports/
+/secrets/

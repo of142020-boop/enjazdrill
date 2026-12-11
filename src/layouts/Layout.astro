@@ -14,6 +14,7 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   noindex?: boolean;
+  speakableSelectors?: string[];
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   ogImage = '/images/منشار-قص-الجدران.webp',
   ogImageAlt,
   noindex = false,
+  speakableSelectors = ['h1', '.section-intro', '.local-intro', '.hero-copy > p'],
 } = Astro.props;
 
 const phone = '01029834485';
@@ -51,6 +53,8 @@ const navLinks = [
 
 const footerLinks = [
   ...navLinks,
+  { href: '/دليل-تركيب-شفاط-المطبخ', label: 'دليل تركيب الشفاط' },
+  { href: '/تخريم-الخرسانة-في-الكمر-والاسقف', label: 'فتح كور في الكمر' },
   { href: '/مناطق-الخدمة', label: 'مناطق الخدمة' },
   { href: '/المحافظات', label: 'محافظات مصر' },
   { href: '/اتصل-بنا', label: 'اتصل بنا' },
@@ -61,6 +65,7 @@ const schemaGraph: Record<string, unknown>[] = [
     '@type': 'HomeAndConstructionBusiness',
     '@id': 'https://enjazdrill.com/#business',
     name: 'إنجاز دريل',
+    alternateName: 'Enjaz Drill',
     url: 'https://enjazdrill.com/',
     telephone: '+201029834485',
     email: 'info@enjazdrill.com',
@@ -77,7 +82,56 @@ const schemaGraph: Record<string, unknown>[] = [
       addressRegion: 'الجيزة',
       addressCountry: 'EG',
     },
-    areaServed: { '@type': 'Country', name: 'Egypt' },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 29.9525,
+      longitude: 30.9219,
+    },
+    areaServed: [
+      { '@type': 'City', name: 'مدينة 6 أكتوبر' },
+      { '@type': 'City', name: 'الشيخ زايد' },
+      { '@type': 'City', name: 'حدائق أكتوبر' },
+      { '@type': 'AdministrativeArea', name: 'الجيزة' },
+      { '@type': 'AdministrativeArea', name: 'القاهرة' },
+      { '@type': 'Country', name: 'مصر' },
+    ],
+    knowsAbout: [
+      'قص الخرسانة بالمنشار الماسي',
+      'تخريم الخرسانة بالكور',
+      'عمل فتحات كور للسباكة والتكييف والغاز',
+      'فتح كور في الكمر والأسقف والجدران',
+      'تأسيس وتركيب شفاطات المطبخ والدكت',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'خدمات إنجاز دريل لقص وتخريم الخرسانة',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'قص الخرسانة بالمنشار الماسي',
+            url: 'https://enjazdrill.com/%D9%82%D8%B5-%D8%AE%D8%B1%D8%B3%D8%A7%D9%86%D8%A9/',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'فتحات كور وتخريم الخرسانة',
+            url: 'https://enjazdrill.com/%D9%81%D8%AA%D8%AD%D8%A7%D8%AA-%D9%83%D9%88%D8%B1-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1-%D9%88%D8%B2%D8%A7%D9%8A%D8%AF/',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'تأسيس وتركيب شفاط المطبخ',
+            url: 'https://enjazdrill.com/%D8%AA%D8%B1%D9%83%D9%8A%D8%A8-%D8%B4%D9%81%D8%A7%D8%B7-%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE/',
+          },
+        },
+      ],
+    },
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+201029834485',
@@ -105,6 +159,11 @@ if (!noindex) {
     description,
     inLanguage: 'ar-EG',
     isPartOf: { '@id': 'https://enjazdrill.com/#website' },
+    about: { '@id': 'https://enjazdrill.com/#business' },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: speakableSelectors,
+    },
   });
 }
 ---

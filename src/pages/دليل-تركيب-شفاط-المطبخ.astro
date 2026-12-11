@@ -1,0 +1,216 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteImage from '../components/SiteImage.astro';
+
+const pageUrl = 'https://enjazdrill.com/%D8%AF%D9%84%D9%8A%D9%84-%D8%AA%D8%B1%D9%83%D9%8A%D8%A8-%D8%B4%D9%81%D8%A7%D8%B7-%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE/';
+const waHref = `https://wa.me/201029834485?text=${encodeURIComponent('مرحبًا إنجاز دريل، أريد حجز فني تأسيس وتركيب شفاط المطبخ.')}`;
+
+const faqs: [string, string][] = [
+  ['ما هو الارتفاع المثالي لتركيب شفاط المطبخ عن البوتاجاز؟', 'يتحدد الارتفاع بدليل الشركة المصنعة لكل جهاز؛ وغالبًا يكون بين 65 و75 سم فوق البوتاجاز الغاز، وبين 55 و65 سم فوق البوتاجاز الكهربائي أو المسطح الحثي، لتجنب الحرارة المباشرة والحفاظ على كفاءة الشفط.'],
+  ['ما مقاس فتحة شفاط المطبخ المطلوبة في الحائط؟', 'المقاس يعتمد على قطر مخرج الهواء في الشفاط (غالبًا 12 سم أو 15 سم / أي 5 إلى 6 بوصة) وليس عرض جسم الشفاط (60 أو 90 سم). تأكد من مخرج موديلك قبل عمل فتحة الكور.'],
+  ['هل يمكن تركيب شفاط المطبخ على الشباك الزجاج أو الألوميتال؟', 'نعم للشفاطات المخصصة للحائط والشباك (مثل فريش وتوشيبا وتورنيدو)، بشرط أن يناسب مقاس الفتحة إطار الجهاز. تجهيز فتحة الزجاج يتطلب فني زجاج أو ألوميتال، بينما تخريم الجدار الخرساني ننفذه بالكور.'],
+  ['كيف يتم تركيب شفاط المطبخ في السقف أو إخفاء المدخنة في الجبس؟', 'يتم تمرير دكت صلب أو مرن عالي الجودة فوق السقف المعلق مع تقليل الأكواع الحادة حتى نقطة الخروج الخارجية، ويفضل تنسيق مسار الدكت وفتحة الكور قبل إغلاق الجبس بورد.'],
+  ['هل تركيب الشفاط يشمل توصيل الأسلاك الكهربائية؟', 'نراجع وجود مصدر كهرباء جاهز بمفتاح فصل قريب من الجهاز. تأسيس خط كهرباء جديد أو تعديل الأسلاك داخل الحائط يُنسق مع كهربائي مختص قبل التركيب لضمان الأمان ومطابقة شروط الضمان.'],
+];
+
+const steps = [
+  { name: 'تحديد الموديل ونظام التهوية', text: 'التأكد هل الشفاط يعمل بالطرد الخارجي (مدخنة ودكت) أم بإعادة التدوير (فلتر كربون)، ومعرفة قطر مخرج الهواء.' },
+  { name: 'ضبط ارتفاع الشفاط ومكان الفتحة', text: 'قياس المسافة الموصى بها فوق البوتاجاز وتحديد نقطة منتصف الشفاط ومكان فتحة الكور دون تعارض مع الدواليب أو التمديدات.' },
+  { name: 'عمل فتحة الكور وتجهيز المسار', text: 'تخريم فتحة التهوية في الخرسانة بالقطر المطابق للدكت وتركيب الغطاء الخارجي المانع لدخول الأتربة والحشرات.' },
+  { name: 'تثبيت الشفاط وتوصيل الدكت والاختبار', text: 'تثبيت الشفاط بميزان مياه وتوصيل ماسورة الطرد بإحكام ثم اختبار السحب ومراجعة التشغيل عند جاهزية الكهرباء.' },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'دليل وطريقة تركيب شفاط المطبخ بالصور والمقاسات الصحيحة',
+  description: 'شرح عملي لطريقة تركيب شفاط المطبخ: الارتفاع المناسب فوق البوتاجاز، مقاس فتحة الكور، التركيب على الشباك وفي السقف، والشفاط الهرمي والمسطح وبدون مدخنة.',
+  image: new URL('/images/فتحات-تهوية-وتكييف.webp', 'https://enjazdrill.com').href,
+  inLanguage: 'ar-EG',
+  author: { '@id': 'https://enjazdrill.com/#business' },
+  publisher: { '@id': 'https://enjazdrill.com/#business' },
+  mainEntityOfPage: pageUrl,
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://enjazdrill.com/' },
+    { '@type': 'ListItem', position: 2, name: 'تركيب شفاط المطبخ', item: 'https://enjazdrill.com/%D8%AA%D8%B1%D9%83%D9%8A%D8%A8-%D8%B4%D9%81%D8%A7%D8%B7-%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE/' },
+    { '@type': 'ListItem', position: 3, name: 'دليل وطريقة التركيب والمقاسات', item: pageUrl },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'طريقة تركيب شفاط المطبخ خطوة بخطوة',
+  step: steps.map((st, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    name: st.name,
+    text: st.text,
+  })),
+};
+---
+<Layout
+  title="دليل وطريقة تركيب شفاط المطبخ بالصور | إنجاز دريل"
+  description="طريقة تركيب شفاط المطبخ بالمقاسات الصحيحة: ارتفاع الشفاط عن البوتاجاز، مقاس فتحة الكور، والتركيب على الشباك وفي السقف والمدخنة."
+  canonical={pageUrl}
+  ogImage="/images/فتحات-تهوية-وتكييف.webp"
+  ogImageAlt="دليل وطريقة تركيب شفاط المطبخ وتأسيس فتحة الدكت بالكور"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(howToSchema)} />
+
+  <article class="home-wrap home-section guide-article">
+    <nav class="page-breadcrumb" aria-label="مسار الصفحة">
+      <a href="/">الرئيسية</a> / <a href="/تركيب-شفاط-المطبخ/">تركيب شفاط المطبخ</a> / <span>دليل وطريقة التركيب</span>
+    </nav>
+    <span class="kicker">دليل فني شامل للمطابخ الجديدة والمشطبة</span>
+    <h1>طريقة تركيب شفاط المطبخ بالمقاسات الصحيحة <bdi class="heading-phone">| 01029834485</bdi></h1>
+    <p class="section-intro">التركيب السليم لشفاط المطبخ يبدأ قبل حفر الحائط أو شراء الدكت. يوضح هذا الدليل المقاسات العملية، وارتفاع الشفاط عن البوتاجاز، وطريقة التركيب على الشباك وفي السقف والشفاط المسطح والهرمي وبدون مدخنة، ومتى تحتاج إلى <a href="/تركيب-شفاط-المطبخ/">فني تركيب شفاط مطبخ وتأسيس فتحة كور</a>.</p>
+
+    <nav class="toc-nav" aria-label="محتويات الدليل">
+      <a href="#height-size">الارتفاع ومقاس الفتحة</a>
+      <a href="#steps">الخطوات بالتفصيل</a>
+      <a href="#window-ceiling">الشباك والسقف</a>
+      <a href="#models">فريش وتورنيدو والهرمي والمسطح</a>
+      <a href="#duct-wiring">المدخنة والكهرباء</a>
+      <a href="#guide-faq">الأسئلة الشائعة</a>
+    </nav>
+
+    <figure class="guide-figure">
+      <SiteImage src="/images/فتحات-تهوية-وتكييف.webp" alt="تأسيس فتحة تهوية بالكور وتركيب دكت شفاط المطبخ" fetchpriority="high" />
+      <figcaption>تجهيز فتحة التهوية بالكور بالقطر المطابق لمخرج الشفاط يضمن قوة سحب أعلى وتقليل الصوت والارتداد.</figcaption>
+    </figure>
+
+    <h2 id="height-size">1. ارتفاع الشفاط عن البوتاجاز ومقاس فتحة شفاط المطبخ</h2>
+    <p>أكثر خطأين يسببان ضعف الشفط أو زيادة الضوضاء هما تثبيت الجهاز على ارتفاع غير مناسب، أو تقليل قطر فتحة الخروج عن القطر الموصى به في كتالوج الشفاط. راجع القيم الإرشادية التالية مع مطابقتها بدليل جهازك:</p>
+    <div class="spec-table-wrap">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th scope="col">العنصر الفني</th>
+            <th scope="col">القيمة الإرشادية الشائعة</th>
+            <th scope="col">ملاحظة تنفيذية مهمة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">ارتفاع الشفاط فوق بوتاجاز غاز</th>
+            <td>65 إلى 75 سم</td>
+            <td>المسافة المقاسة من سطح الشعلات إلى أسفل جسم الشفاط وفق دليل الموديل.</td>
+          </tr>
+          <tr>
+            <th scope="row">ارتفاع الشفاط فوق بوتاجاز كهرباء</th>
+            <td>55 إلى 65 سم</td>
+            <td>يُلتزم بالحد الأدنى المذكور في كتيب الشركة المصنعة لكل موديل.</td>
+          </tr>
+          <tr>
+            <th scope="row">مقاس فتحة شفاط المطبخ (الكور)</th>
+            <td>12 سم (5 بوصة) أو 15 سم (6 بوصة)</td>
+            <td>تُحدد من قطر مخرج الموتور، وليس من عرض الشفاط (60 أو 90 سم).</td>
+          </tr>
+          <tr>
+            <th scope="row">انحناءات ومسار الدكت</th>
+            <td>أقصر مسار وأقل عدد أكواع</td>
+            <td>كثرة الأكواع الحادة أو ضغط الجرجور يضعف السحب ويرفع الصوت.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="steps">2. خطوات طريقة تركيب شفاط المطبخ خطوة بخطوة</h2>
+    <ol>
+      {steps.map((st) => (
+        <li><strong>{st.name}:</strong> {st.text}</li>
+      ))}
+    </ol>
+
+    <figure class="guide-figure">
+      <SiteImage src="/images/تخريم-خرسانة-كور.webp" alt="عمل فتحة كور دائرية في جدار خرساني لمدخنة شفاط المطبخ" loading="lazy" />
+      <figcaption>استخدام ماكينة الكور لعمل فتحة دائرية نظيفة في الجدار الخرساني دون تكسير عشوائي حول السيراميك.</figcaption>
+    </figure>
+
+    <h2 id="window-ceiling">3. تركيب شفاط المطبخ على الشباك وفي السقف</h2>
+    <h3>تركيب شفاط المطبخ على الشباك (ألوميتال أو خشب أو زجاج)</h3>
+    <p>عند <strong>تركيب شفاط المطبخ على الشباك</strong> (الشائع مع شفاطات الحائط والشباك مقاس 20 أو 25 أو 30 سم مثل فريش وتوشيبا وتورنيدو)، يجب التأكد أولًا من مطابقة مقاس الفتحة المربعة أو الدائرية لإطار الشفاط وإمكانية تثبيت الإطار دون اهتزاز. إذا كان الشباك زجاجًا أو ألوميتال فيتولى فني الزجاج قص الفتحة وتثبيت البرواز، أما إذا كانت الفتحة في حائط طوب أو خرسانة فنقوم بتجهيز <a href="/فتحات-كور-أكتوبر-وزايد/">فتحة كور نظيفة في الجدار</a>.</p>
+    <h3>تركيب شفاط المطبخ في السقف وإخفاء الدكت في الجبس بورد</h3>
+    <p>في المطابخ المفتوحة أو التي لا يطل فيها البوتاجاز على جدار خارجي مباشر، يتم <strong>تركيب شفاط المطبخ في السقف</strong> أو تمرير دكت الطرد فوق السقف المعلق حتى أقرب واجهة أو منور مسموح به. الأفضل تنسيق فتحة الكور ومسار الماسورة مع مهندس الديكور قبل إغلاق الجبس بورد، وتجنب تمديد دكت طويل جدًا بأكواع متعددة دون مراجعة قدرة موتور الشفاط.</p>
+
+    <h2 id="models">4. ملاحظات التركيب حسب نوع وموديل الشفاط</h2>
+    <ul>
+      <li><strong>طريقة تركيب شفاط المطبخ فريش أو توشيبا أو تورنيدو:</strong> راجع مقاس الإطار الخلفي واتجاه فتحة السحب وطول سلك التوصيل، وتأكد من اشتراطات ضمان الوكيل إذا كان الموديل يتطلب التفعيل عبر مركز الصيانة المعتمد.</li>
+      <li><strong>طريقة تركيب شفاط المطبخ المسطح والبلت إن:</strong> يتطلب قياسًا دقيقًا لعمق وعرض وحدة المطبخ العلوية وتفريغ فتحة الدكت داخل الدولاب بالتنسيق مع فني المطابخ، مع التأكد من وجود فراغ كافٍ للموتور والفلاتر.</li>
+      <li><strong>تركيب الشفاط الهرمي والشفاط الإيطالي (بمدخنة):</strong> يحتاج ضبط محور المدخنة الديكورية مع السقف وارتفاع نقطة الكهرباء بحيث تختفي الفيشة خلف غطاء المدخنة بدل ظهورها على السيراميك.</li>
+      <li><strong>شفاط المطبخ بدون مدخنة (فلتر كربون):</strong> لا يحتاج فتحة كور خارجية إذا كان الموديل يدعم إعادة التدوير رسميًا، لكنه يتطلب استبدال فلاتر الكربون دوريًا حسب الاستخدام ومراعاة مسار رجوع الهواء أعلى الدولاب.</li>
+    </ul>
+
+    <h2 id="duct-wiring">5. تركيب مدخنة شفاط المطبخ وتنبيهات توصيل الأسلاك</h2>
+    <p>للحصول على أفضل أداء عند <strong>تركيب مدخنة شفاط مطبخ</strong>، استخدم دكتًا بقطر مطابق لمخرج الجهاز مع عزل الوصلات بشريط ألومنيوم محكم وتركيب غطاء خارجي بهواية متحركة (رداد) لمنع رجوع الهواء والأتربة. أما فيما يخص <strong>توصيل أسلاك شفاط المطبخ</strong>، فيجب أن يتوفر مفتاح فصل كهربائي آمن ومصدر تغذية مؤرّض يجهزه كهربائي مختص قبل التثبيت النهائي، ولا ننصح بتوصيلات مؤقتة أو أسلاك مكشوفة فوق مصدر الحرارة.</p>
+
+    <section id="guide-faq" class="guide-faq">
+      <h2>أسئلة شائعة حول تركيب شفاط المطبخ</h2>
+      {faqs.map(([q, a]) => (
+        <details class="faq-accordion">
+          <summary>{q}</summary>
+          <p class="faq-content">{a}</p>
+        </details>
+      ))}
+    </section>
+
+    <div class="guide-cta-box">
+      <h3>تحتاج فني لعمل فتحة الكور وتركيب الشفاط في مطبخك؟</h3>
+      <p>أرسل لنا رقم موديل الشفاط وصورة المطبخ والمنطقة لنراجع مقاس فتحة الكور والدكت ونحدد التكلفة والموعد المناسب.</p>
+      <div class="guide-cta-actions">
+        <a class="btn-primary" href={waHref} target="_blank" rel="noopener noreferrer">تواصل عبر واتساب الآن</a>
+        <a class="outline-btn" href="/تركيب-شفاط-المطبخ/">صفحة خدمة تركيب الشفاط ←</a>
+        <a class="outline-btn" href="/اسعار-قص-وتخريم-الخرسانة/">دليل الأسعار</a>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+.guide-article { max-width: 900px; line-height: 2.1; }
+.guide-article h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.55; margin: 16px 0 20px; }
+.guide-article h2 { font-size: clamp(21px, 2.8vw, 26px); margin: 38px 0 16px; scroll-margin-top: 100px; }
+.guide-article h3 { font-size: 19px; margin: 24px 0 10px; }
+.guide-article p { color: var(--text-muted); margin-bottom: 16px; }
+.guide-article ul, .guide-article ol { padding-inline-start: 24px; margin: 16px 0 22px; color: var(--text-muted); }
+.guide-article ul { list-style: disc; }
+.guide-article ol { list-style: decimal; }
+.guide-article li { margin-bottom: 12px; }
+.guide-article li strong { color: var(--text-dark); }
+.guide-article p a { text-decoration: underline; text-underline-offset: 4px; color: var(--primary-dark); font-weight: 600; }
+.toc-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 28px; }
+.toc-nav a { background: #e9eddf; padding: 8px 14px; border-radius: 5px; font-size: 13px; font-weight: 600; }
+.guide-figure { margin: 24px 0 30px; border: 1px solid var(--border-soft); border-radius: 8px; overflow: hidden; background: var(--bg-surface); }
+.guide-figure :global(img) { display: block; width: 100%; height: auto; max-height: 400px; object-fit: cover; }
+.guide-figure figcaption { padding: 14px 18px; font-size: 13px; color: #364740; line-height: 1.8; }
+.spec-table-wrap { overflow-x: auto; margin: 20px 0 28px; border: 1px solid var(--border-soft); border-radius: 8px; background: #ffffff; }
+.spec-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 15px; }
+.spec-table th, .spec-table td { padding: 14px 16px; border-bottom: 1px solid #e6eadc; vertical-align: top; }
+.spec-table thead th { background: var(--primary-dark); color: #ffffff; font-weight: 700; }
+.spec-table tbody th { background: #f5f6ef; color: var(--text-dark); font-weight: 700; width: 30%; }
+.spec-table tbody tr:last-child th, .spec-table tbody tr:last-child td { border-bottom: none; }
+.guide-faq { margin-top: 34px; scroll-margin-top: 100px; }
+.guide-cta-box { padding: 28px; background: var(--bg-surface); border: 1px solid var(--border-soft); border-radius: 10px; margin-top: 36px; }
+.guide-cta-box h3 { margin-top: 0; font-size: 21px; color: var(--text-dark); }
+.guide-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+@media (max-width: 600px) { .spec-table th, .spec-table td { padding: 11px; font-size: 14px; } }
+</style>
